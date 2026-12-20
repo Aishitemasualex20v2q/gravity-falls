@@ -1,0 +1,3914 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+   <title>Гравити Фолз: Интерактивная Хижина Чудес и Бункер</title>
+  <meta name="description" content="Интерактивная игра-квест по вселенной Гравити Фолз с тайниками, дневниками, шифрами Билла и секретным бункером.">
+  <meta name="author" content="Ивакин Алексей Александрович">
+  <style>
+    .spot-symbol-icon {
+  font-size: 38px;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px #00e5ff) drop-shadow(0 0 18px #ffae00);
+  user-select: none;
+}
+    #darkOverlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dark-bill-ghost {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.6s ease, transform 1.8s ease;
+  filter: drop-shadow(0 0 25px #ff6f00);
+}
+#darkOverlay.active .dark-bill-ghost {
+  opacity: 1;
+  transform: scale(1.08);
+}
+.dark-ghost-text {
+  color: #ffae00;
+  font-family: 'Courier New', monospace;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #ff3d00;
+  margin-top: 10px;
+}
+    /* Деревянный шкаф внутри бункера */
+/* Большой массивный шкаф во весь рост */
+/* Массивный шкаф на всю левую часть экрана */
+.stan-cupboard {
+  position: absolute;
+  top: 130px; /* Оставляем сверху ровно столько места, чтобы поместилась Конфетная выдавалка */
+  bottom: 20px;
+  left: 25px;
+  width: 28vw; /* Занимает левую треть экрана */
+  min-width: 280px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  background: #4e342e;
+  border: 10px solid #2d1b15;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+  z-index: 520;
+  font-family: 'Courier New', monospace;
+}
+
+/* Крыша шкафа, где стоит Конфетная выдавалка */
+.cupboard-top-area {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 4px;
+}
+
+/* Конфетная выдавалка в виде узкой ручки с котом */
+.cat-dispenser {
+  position: relative;
+  display: flex;
+  flex-direction: row; /* Горизонтальное положение */
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 45px;
+}
+.dog-tophat-head {
+  font-size: 26px;
+  line-height: 0.78;
+  text-align: center;
+  margin-right: -4px;
+  z-index: 2;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.85));
+}
+.dog-tophat-head.pressed {
+  transform: translateX(6px) scale(0.95);
+}
+.cat-body {
+  width: 135px;
+  height: 36px;
+  background: linear-gradient(180deg, #e64a19, #ff7043, #e64a19);
+  border: 2px solid #ffccbc;
+  border-radius: 5px 7px 7px 5px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 0 8px;
+  box-sizing: border-box;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.7);
+}
+.maker-title {
+  color: #fffde7;
+  font-size: 8.5px;
+  font-weight: bold;
+  line-height: 1.1;
+  writing-mode: horizontal-tb;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0 #000;
+}
+.maker-spout {
+  width: 8px;
+  height: 18px;
+  background: #263238;
+  border-radius: 2px 0 0 2px;
+}
+
+.dropped-candy {
+  position: absolute;
+  right: 85px;
+  bottom: 4px;
+  font-size: 30px;
+  transition: transform 0.25s ease;
+}
+
+.cupboard-title {
+  text-align: center;
+  color: #ffcc80;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+
+/* Полки автоматически растягиваются на всю высоту шкафа */
+.cupboard-shelf {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: #3e2723;
+  border-bottom: 12px solid #2d1b15;
+  padding: 0 12px 8px;
+  margin-bottom: 16px;
+}
+
+.bottom-shelf {
+  margin-bottom: 0;
+}
+
+/* Крупные банки с бобами под размер большого шкафа */
+.bean-can {
+  width: 26%;
+  height: 68%;
+  max-height: 165px;
+  background: linear-gradient(90deg, #b71c1c, #e53935, #b71c1c);
+  border: 3px solid #cfd8dc;
+  border-radius: 6px;
+  color: #fff59d;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.7);
+}
+/* Анимация вздрагивания консервов */
+@keyframes canJumpShake {
+  0% { transform: translateY(0) rotate(0deg); }
+  20% { transform: translateY(-8px) rotate(-12deg); }
+  40% { transform: translateY(-4px) rotate(12deg); }
+  60% { transform: translateY(-6px) rotate(-8deg); }
+  80% { transform: translateY(-2px) rotate(8deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.can-shaking {
+  animation: canJumpShake 0.45s ease;
+}
+    /* Контейнер потайного прохода на стене */
+.secret-wall-box {
+  position: fixed;
+  top: 22%;
+  right: 8%; /* Появится на стене справа; при желании поменяешь на left: 8% */
+  width: 170px;
+  height: 230px;
+  border: 6px solid #3e2723;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  z-index: 200;
+  background: #000;
+}
+
+/* Открытый проём за дверью (кликабельный) */
+.bunker-doorway {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, #003319 0%, #000 85%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.enter-hint {
+  color: #00ff66;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 8px #00ff66;
+  animation: pulseHint 1.2s infinite alternate;
+}
+
+@keyframes pulseHint {
+  from { opacity: 0.4; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Металлическая дверь */
+.metal-door {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #37474f,
+    #37474f 10px,
+    #263238 10px,
+    #263238 20px
+  );
+  border: 3px solid #78909c;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1.6s ease-in-out;
+  z-index: 2;
+}
+
+.door-lock {
+  background: #000;
+  color: #00ff66;
+  border: 1px solid #00ff66;
+  padding: 4px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Класс открытия металлической двери (уезжает влево) */
+.metal-door.open {
+  transform: translateX(-100%);
+}
+
+/* Картина, закрывающая дверь */
+.sliding-painting {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #5d4037, #8d6e63);
+  border: 8px solid #d4af37; /* Золотая рама */
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1.5s ease-in-out;
+  z-index: 3;
+}
+
+.painting-art {
+  color: #fff8e1;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+}
+
+/* Класс сдвига картины (уезжает вправо) */
+.sliding-painting.moved {
+  transform: translateX(100%);
+}
+    #scene3 {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #0a1914 url('bunker.jpg') center/cover no-repeat;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+.bunker-overlay {
+  background: rgba(0, 15, 10, 0.85);
+  border: 2px solid #00ff66;
+  padding: 20px 30px;
+  border-radius: 8px;
+  text-align: center;
+  color: #00ff66;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.4);
+}
+/* Смотровое окно над столом в правой верхней части бункера */
+.obs-window {
+  position: absolute;
+  top: 25px;
+  left: calc(28vw + 45px); /* Начинается строго там же, где и стол */
+  right: 25px;             /* Тянется до самого правого края */
+  height: 36vh;
+  min-height: 210px;
+  max-height: 310px;
+  background: #102027;
+  border: 8px solid #37474f;
+  border-radius: 10px;
+  box-shadow: inset 0 0 30px #000, 0 10px 25px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 505;
+  font-family: 'Courier New', monospace;
+}
+
+.obs-frame-header {
+  background: #263238;
+  color: #80deea;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 3px solid #102027;
+}
+
+.cryo-temp {
+  color: #00e5ff;
+}
+
+/* Бронированное стекло и камера за ним */
+.obs-glass {
+  position: relative;
+  flex: 1;
+  background: radial-gradient(circle at center, #082936 0%, #020c10 85%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Эффект блика на стекле */
+.obs-glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Центральная криокапсула */
+.cryo-capsule {
+  position: relative;
+  width: 170px;
+  height: 86%;
+  background: rgba(0, 229, 255, 0.12);
+  border: 3px solid #00e5ff;
+  border-radius: 75px 75px 12px 12px;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Ледяная глыба внутри капсулы */
+.ice-block {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(178, 235, 242, 0.35), rgba(0, 188, 212, 0.2));
+  border-radius: 65px 65px 8px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Тёмный силуэт Шейпшифтера во льду */
+.shapeshifter-body {
+  width: 80px;
+  height: 120px;
+  background: #0a1418;
+  border-radius: 40px 40px 15px 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+  transition: transform 0.2s;
+}
+
+.ss-head {
+  display: flex;
+  gap: 14px;
+}
+
+.ss-eye {
+  width: 12px;
+  height: 7px;
+  background: #004d40;
+  border-radius: 50%;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Светящиеся глаза при нажатии на стекло */
+.shapeshifter-body.awake .ss-eye {
+  background: #ff1744;
+  box-shadow: 0 0 12px #ff1744;
+}
+.capsule-tag {
+  position: absolute;
+  bottom: 6px;
+  background: #000;
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+}
+
+/* Боковые баллоны с жидким азотом */
+.cryo-tank {
+  position: absolute;
+  bottom: 12px;
+  width: 36px;
+  height: 70%;
+  background: linear-gradient(90deg, #263238, #455a64, #263238);
+  border: 2px solid #00acc1;
+  border-radius: 18px 18px 4px 4px;
+  color: #80deea;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-tank { left: 12%; }
+.right-tank { right: 12%; }
+
+#exitBunkerBtn {
+  margin-top: 15px;
+  background: transparent;
+  color: #00ff66;
+  border: 1px solid #00ff66;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+#exitBunkerBtn:hover {
+  background: #00ff66;
+  color: #000;
+}
+    #seeYouNextSummer {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 36px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 15px #00ff66;
+  z-index: 1005;
+  animation: fadeInText 1.5s ease forwards;
+}
+
+/* Сцена после титров */
+#postCreditsScene {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  z-index: 1010;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: fadeInText 1.2s ease forwards;
+}
+
+/* Светящийся треугольник и глаз Билла в темноте */
+.bill-triangle {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-left: 65px solid transparent;
+  border-right: 65px solid transparent;
+  border-bottom: 112px solid #ffd700;
+  filter: drop-shadow(0 0 20px #ffd700);
+  margin-bottom: 30px;
+}
+
+.b-eye {
+  position: absolute;
+  top: 52px;
+  left: -24px;
+  width: 48px;
+  height: 26px;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+}
+
+.b-eye::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 18px;
+  width: 7px;
+  height: 18px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.axolotl-text {
+  color: #ff2a2a;
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 0 12px #ff0000;
+  margin: 0 20px 10px;
+}
+
+.axolotl-sub {
+  color: #888;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.symbol-hotspot {
+  position: fixed;
+  background: transparent;
+  border: 2px solid transparent; /* Сделали рамку невидимой в покое */
+  cursor: pointer;
+  z-index: 50;
+  transition: 0.3s;
+}
+
+.symbol-hotspot:hover {
+  border-color: #00ff66;
+  box-shadow: 0 0 15px #00ff66;
+}
+
+/* Колесо с 6 спицами — сдвинули вниз и вправо, чуть увеличили */
+.wheel-btn {
+  top: 79.8%;
+  left: 86.4%;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+/* Вертикальная ось с кружками — сдвинули вниз и вправо, увеличили высоту */
+/* Модальное окно со страницей дневника */
+.journal-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Разворот старой бумаги */
+.journal-page {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 850px;
+  width: 100%;
+  background: #e8d5b5; /* Цвет пергамента */
+  color: #2b1d0e;
+  padding: 30px;
+  border: 4px solid #5c3a21;
+  border-radius: 8px;
+  box-shadow: 0 0 30px #000;
+  font-family: 'Courier New', monospace;
+}
+.credits-scroll {
+  position: relative;
+  animation-name: scrollCredits;
+  animation-timing-function: linear; /* Равномерная скорость от начала до конца трека */
+  animation-fill-mode: forwards;
+}
+
+@keyframes scrollCredits {
+  0% {
+    transform: translateY(100vh); /* Старт снизу за экраном */
+  }
+  100% {
+    transform: translateY(-100%); /* Финиш строго за верхним краем экрана */
+  }
+}
+
+.page-half {
+  flex: 1;
+  min-width: 280px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: #5c3a21;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.uv-toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: 115px;
+  background: #1a237e;
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+/* Скрытый УФ-текст (по умолчанию почти невидим) */
+.uv-secret {
+  color: rgba(43, 29, 14, 0.08); /* Едва заметный след чернил */
+  font-weight: bold;
+  transition: 0.3s;
+  user-select: none;
+}
+
+/* Если у body включён класс uv-mode (режим УФ-фонарика), текст светится */
+body.uv-mode .uv-secret {
+  color: #00f0ff;
+  text-shadow: 0 0 8px #00f0ff;
+}
+     #stanHologram {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      width: 280px;
+      height: 280px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 45;
+      filter: drop-shadow(0 0 25px #ff2a2a) drop-shadow(0 0 50px #ffae00);
+      transition: opacity 0.3s ease, transform 0.4s ease-out;
+    }
+    #stanHologram.show {
+      opacity: 0.85;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+     #cipherSpot {
+      position: fixed;
+      top: 43%;
+      left: 86%;
+      width: 215px;
+      height: 115px;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+  z-index: 90;
+  pointer-events: auto;
+      background: transparent;
+      border: none;
+      transition: 0.25s;
+    }
+    #cipherSpot:hover {
+      box-shadow: 0 0 18px rgba(57, 255, 136, 0.5);
+      background: radial-gradient(circle, rgba(0, 255, 136, 0.2) 0%, transparent 75%);
+    }
+    #cipherSpot:hover {
+      border-color: #39ff88;
+      box-shadow: 0 0 18px rgba(57, 255, 136, 0.6);
+      background: radial-gradient(circle, rgba(0, 255, 136, 0.28) 0%, transparent 75%);
+    }
+
+    /* Всплывающее окно подсказки при клике на шифр */
+    #cipherModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 60;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .cipher-box {
+      width: 360px;
+      max-width: 90vw;
+      background: radial-gradient(circle at center, #0d2618 0%, #040d08 100%);
+      border: 3px solid #39ff88;
+      border-radius: 10px;
+      padding: 22px;
+      text-align: center;
+      font-family: monospace;
+      color: #39ff88;
+      box-shadow: 0 0 30px rgba(57, 255, 136, 0.45), 0 20px 50px #000;
+    }
+    .cipher-code-badge {
+      display: inline-block;
+      background: rgba(57, 255, 136, 0.15);
+      border: 1px solid #39ff88;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffffff;
+      margin: 10px 0 14px;
+      letter-spacing: 1px;
+    }
+    #closeCipherBtn {
+      background: #144726;
+      color: #39ff88;
+      border: 2px solid #39ff88;
+      border-radius: 6px;
+      padding: 7px 18px;
+      font-family: monospace;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Красная тревога компьютера при расшифровке */
+    .comp-screen.stan-alert {
+      background: radial-gradient(circle at center, #660000 0%, #140000 100%) !important;
+      box-shadow: inset 0 0 25px #ff0000, 0 0 30px #ff1a1a !important;
+      animation: alertBlink 0.25s infinite alternate;
+    }
+    .comp-screen.stan-alert #compOutput {
+      color: #ff4d4d !important;
+      text-shadow: 0 0 10px #ff0000 !important;
+    }
+    @keyframes alertBlink {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.4); }
+    }
+    .zodiac-spot {
+      position: fixed;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 9;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+      border: 1px dashed rgba(0, 229, 255, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .zodiac-spot:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.45) 0%, transparent 75%);
+      box-shadow: 0 0 18px #00e5ff;
+    }
+
+    /* Карточка персонажа при клике на символ */
+    #zodiacCard {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .z-card-box {
+      width: 340px;
+      max-width: 90vw;
+      background: radial-gradient(circle at top, #172a3a 0%, #091118 100%);
+      border: 3px solid #00e5ff;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      color: #e0f7fa;
+      font-family: Georgia, serif;
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.45), 0 20px 50px #000;
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .z-symbol-icon {
+      font-size: 46px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 15px #00e5ff;
+    }
+    .z-hero-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffae00;
+      margin: 0 0 8px;
+    }
+    .z-hero-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #b2ebf2;
+      margin: 0 0 16px;
+    }
+    #closeZCardBtn {
+      background: #00364d;
+      color: #00e5ff;
+      border: 2px solid #00e5ff;
+      border-radius: 6px;
+      padding: 7px 18px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+     /* Эффект землетрясения комнаты при запуске портала */
+    @keyframes roomQuake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-5px, 3px); }
+      30% { transform: translate(5px, -4px); }
+      45% { transform: translate(-4px, -2px); }
+      60% { transform: translate(4px, 4px); }
+      75% { transform: translate(-3px, -3px); }
+      90% { transform: translate(3px, 2px); }
+    }
+    #scene2.portal-active {
+      animation: roomQuake 0.25s infinite;
+    }
+
+    /* Треугольный светящийся портал в небе за окном */
+    #windowPortal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      width: 220px;
+      height: 220px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: drop-shadow(0 0 25px #00e5ff) drop-shadow(0 0 55px #ffae00);
+    }
+    #windowPortal.open {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .portal-spin {
+      transform-origin: 100px 105px;
+      animation: spinPortal 2.5s linear infinite;
+    }
+    @keyframes spinPortal {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Вспышка экрана компьютера при вводе кода */
+    .comp-screen.portal-flash {
+      background: radial-gradient(circle at center, #0077ff 0%, #001a4d 100%) !important;
+      box-shadow: inset 0 0 30px #fff, 0 0 35px #00d9ff !important;
+    }
+    .comp-screen.portal-flash #compOutput {
+      color: #ffe680 !important;
+      text-shadow: 0 0 10px #ffae00, 0 0 20px #ffffff !important;
+    }
+     #eyeballJar {
+      position: absolute;
+      bottom: 20vh;
+      left: 33%;
+      width: 78px;
+      height: 118px;
+      z-index: 6;
+      cursor: pointer;
+      filter: drop-shadow(-8px 12px 14px rgba(0, 0, 0, 0.95));
+      transition: transform 0.15s;
+    }
+    #eyeballJar:hover {
+      transform: scale(1.04);
+    }
+    /* Плавное покачивание глаза в жидкости */
+    .jar-eye-float {
+      animation: eyeBob 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes eyeBob {
+      0% { transform: translateY(-3px); }
+      100% { transform: translateY(4px); }
+    }
+    /* Анимация резкого стука по стеклу при клике */
+    #eyeballJar.tap-glass {
+      animation: jarShake 0.25s ease-in-out;
+    }
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg) translateX(-2px); }
+      75% { transform: rotate(5deg) translateX(2px); }
+    }
+     #creepyPainting {
+      position: absolute;
+      top: 9vh;
+      right: 14%;
+      width: 220px;
+      height: 280px;
+      background: #140d09;
+      border: 14px solid #3a2312;
+      box-shadow:
+        inset 0 0 0 3px #8c6814,
+        inset 0 0 25px #000,
+        0 18px 40px rgba(0, 0, 0, 0.95);
+      z-index: 1;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    #creepyPainting:hover {
+      transform: rotate(1deg);
+    }
+    /* Веревочка, на которой висит картина */
+    #creepyPainting::before {
+      content: '';
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 45px;
+      height: 45px;
+      border-top: 2px solid #4a3525;
+      border-left: 2px solid #4a3525;
+      z-index: -1;
+    }
+    .painting-canvas {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 40%, #2e1d12 0%, #0d0805 90%);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    /* Эффект скримера на картине при клике */
+    .painting-scare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #3b0000 0%, #050000 100%);
+      opacity: 0;
+      transition: opacity 0.12s ease-in;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #creepyPainting.haunted .painting-scare {
+      opacity: 1;
+    }
+      #hintNote {
+      position: absolute;
+      bottom: 12vh;
+      left: 44%;
+      width: 68px;
+      height: 52px;
+      background: linear-gradient(135deg, #e8d3a3 0%, #bfa36a 100%);
+      border: 1px solid #594322;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.95);
+      transform: rotate(-14deg);
+      z-index: 6;
+      cursor: pointer;
+      padding: 6px;
+      box-sizing: border-box;
+      transition: transform 0.2s;
+    }
+    #hintNote:hover {
+      transform: rotate(-8deg) scale(1.08);
+    }
+    /* Имитация строчек текста на маленьком листочке */
+    #hintNote::before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        180deg,
+        #4a3219 0px,
+        #4a3219 2px,
+        transparent 2px,
+        transparent 7px
+      );
+      opacity: 0.55;
+    }
+
+    /* Всплывающее окно с крупной запиской */
+    #noteModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 110;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .note-paper {
+      width: 360px;
+      max-width: 90vw;
+      background: radial-gradient(circle at center, #f0dcaf 0%, #cfa968 100%);
+      border: 4px solid #4a2e14;
+      border-radius: 6px;
+      padding: 24px 28px;
+      box-shadow: 0 20px 50px #000, inset 0 0 25px rgba(75, 45, 10, 0.5);
+      color: #2c1808;
+      font-family: Georgia, serif;
+      position: relative;
+      transform: rotate(-1.5deg);
+    }
+    .note-paper h3 {
+      margin: 0 0 12px;
+      border-bottom: 2px solid #593315;
+      padding-bottom: 6px;
+      font-size: 18px;
+      text-align: center;
+    }
+    .note-list {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .note-list b {
+      color: #7a1212;
+      font-family: monospace;
+      font-size: 17px;
+    }
+    #closeNoteBtn {
+      display: block;
+      width: 100%;
+      background: #2b0505;
+      color: #e6c25a;
+      border: 2px solid #8c6814;
+      border-radius: 6px;
+      padding: 8px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+   #creepySkull {
+      position: absolute !important;
+      bottom: 18.5vh !important;
+      right: 1.5% !important;
+      width: 215px !important;
+      height: 245px !important;
+      z-index: 6 !important;
+      cursor: pointer;
+      filter: drop-shadow(-12px 14px 18px rgba(0, 0, 0, 0.96));
+      transition: transform 0.2s;
+    }
+    /* Компьютер — ещё левее от свечи */
+    #mcgucketComp {
+      right: calc(1.5% + 365px) !important;
+    }
+    #creepySkull:hover {
+      transform: scale(1.04);
+    }
+ #creepySkull:hover {
+   transform: scale(1.04) rotate(8deg);
+ }
+    #creepySkull:hover {
+      transform: scale(1.04) rotate(3deg);
+    }
+    #creepySkull:hover {
+      transform: scale(1.04) rotate(-2deg);
+    }
+    .skull-eye-glow {
+      opacity: 0;
+      transition: opacity 0.15s ease-in;
+    }
+    #creepySkull.awake .skull-eye-glow {
+      opacity: 1;
+    }
+    body {
+      background: url('wp10707448-weirdmageddon-wallpapers.jpg') center/cover no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #bgBtn {
+      background: #000;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    #scene2 {
+      display: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(25, 42, 65, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(255, 90, 10, 0.14) 0%, #030303 65%);
+    }
+
+    #cobwebCorner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 360px;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .spider-group {
+      transform-origin: 185px 30px;
+      animation: spiderSwing 3.5s ease-in-out infinite alternate;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    @keyframes spiderSwing {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+      #creepyWindow {
+      position: absolute !important;
+      top: 7vh !important;
+      left: 265px !important;
+      width: 280px !important;
+      height: 380px !important;
+      background: #0d0a08 !important;
+      border: 14px solid #16100c !important;
+      box-shadow: 0 0 60px rgba(70, 110, 160, 0.18), inset 0 0 30px #000 !important;
+      z-index: 1 !important;
+      cursor: pointer;
+    }
+  .window-sky {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 68% 24%, #263d59 0%, #0c141f 45%, #030508 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .moon {
+      position: absolute;
+      top: 38px;
+      right: 45px;
+      width: 48px;
+      height: 48px;
+      background: #c9d8eb;
+      border-radius: 50%;
+      box-shadow: 0 0 25px #8fb1d9, 0 0 65px rgba(110, 150, 200, 0.5);
+      opacity: 0.75;
+    }
+    .branch {
+      position: absolute;
+      background: #040608;
+      transform-origin: bottom left;
+    }
+    .b1 { width: 7px; height: 220px; bottom: -20px; left: 20px; transform: rotate(22deg); }
+    .b2 { width: 4px; height: 110px; bottom: 90px; left: 55px; transform: rotate(58deg); }
+    .b3 { width: 3px; height: 95px; bottom: 130px; left: 72px; transform: rotate(-18deg); }
+    #windowLurker {
+      position: absolute;
+      bottom: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 205px;
+      z-index: 2;
+      transition: bottom 0.14s cubic-bezier(0.1, 0.9, 0.2, 1);
+      pointer-events: none;
+    }
+    #windowLurker.peek { bottom: 8px; }
+    .frame-v {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 100%;
+      background: linear-gradient(90deg, #0d0907, #1f1611, #0a0705);
+      z-index: 3;
+    }
+    .frame-h {
+      position: absolute;
+      top: 46%;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: linear-gradient(180deg, #1f1611, #0d0907);
+      z-index: 3;
+    }
+    .plank {
+      position: absolute;
+      left: -25px;
+      width: 360px;
+      height: 24px;
+      background: repeating-linear-gradient(90deg, #1f150e 0px, #2b1d14 6px, #170f0a 12px);
+      border-top: 1px solid #3b281c;
+      border-bottom: 2px solid #080503;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.95);
+      z-index: 4;
+      top: 95px;
+      transform: rotate(-7deg);
+    }
+    .windowsill {
+      position: absolute;
+      bottom: -24px;
+      left: -28px;
+      width: 366px;
+      height: 18px;
+      background: linear-gradient(180deg, #261b14 0%, #0f0a07 100%);
+      border-top: 2px solid #3a2a1f;
+      z-index: 4;
+    }
+
+    /* Компьютер McGUCKET LABS на столе рядом со свечой */
+    #mcgucketComp {
+      position: absolute;
+      bottom: 20vh;
+      right: calc(12% + 95px);
+      width: 240px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(-14px 16px 20px rgba(0, 0, 0, 0.96));
+      font-family: monospace;
+    }
+    .comp-top {
+      width: 220px;
+      background: linear-gradient(180deg, #3c4247 0%, #24282b 100%);
+      border: 3px solid #121417;
+      border-radius: 6px;
+      padding: 8px 12px 12px;
+      box-sizing: border-box;
+      position: relative;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.1);
+    }
+    .comp-label {
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #14171a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .comp-screen {
+      width: 100%;
+      height: 155px;
+      background: radial-gradient(circle at center, #0e2918 0%, #040d07 100%);
+      border: 6px solid #181b1d;
+      border-radius: 14px;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 20px #000, 0 0 12px rgba(46, 255, 130, 0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .comp-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0, 255, 100, 0.05) 0px, rgba(0, 255, 100, 0.05) 2px, transparent 2px, transparent 4px);
+      pointer-events: none;
+    }
+    #compOutput {
+      color: #39ff88;
+      font-size: 11px;
+      line-height: 1.35;
+      text-align: center;
+      text-shadow: 0 0 6px #1aff66;
+      z-index: 2;
+      word-wrap: break-word;
+    }
+    .comp-keys {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .comp-key {
+      width: 22px;
+      height: 8px;
+      background: #1a1d20;
+      border: 1px solid #0d0f10;
+      border-radius: 2px;
+    }
+    .comp-base {
+      width: 196px;
+      background: linear-gradient(180deg, #2d3236 0%, #1b1e21 100%);
+      border: 3px solid #121417;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 8px 10px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #compInput {
+      width: 100%;
+      background: #144726;
+      border: 2px solid #0b2413;
+      border-radius: 3px;
+      color: #5cff9d;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 4px 6px;
+      box-sizing: border-box;
+      outline: none;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7);
+    }
+    #compInput::placeholder {
+      color: rgba(92, 255, 157, 0.45);
+    }
+    .comp-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comp-dial {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #484f54 30%, #1d2022 100%);
+      border: 2px solid #0f1112;
+      position: relative;
+    }
+    .comp-dial::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 2px;
+      height: 7px;
+      background: #9aa3ab;
+      transform: translateX(-50%) rotate(-30deg);
+    }
+    #compSubmitBtn {
+      background: linear-gradient(180deg, #c92a2a 0%, #7a1111 100%);
+      border: 2px solid #2b0606;
+      border-radius: 3px;
+      color: #ffd8d8;
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 4px 10px;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 40, 40, 0.4);
+    }
+    #compSubmitBtn:active {
+      transform: scale(0.95);
+    }
+
+    #table {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 25vh;
+      z-index: 5;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.98);
+    }
+    .table-top {
+      width: 100%;
+      height: 19vh;
+      position: relative;
+      border-top: 2px solid #382519;
+      background:
+        radial-gradient(ellipse at 88% 15%, rgba(255, 115, 20, 0.28) 0%, rgba(70, 35, 15, 0.45) 30%, transparent 65%),
+        radial-gradient(ellipse at 50% 10%, rgba(80, 120, 170, 0.14) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, #1c120c 0px, #170e09 18px, #0a0604 19px, #0a0604 21px, #21150e 22px, #150d08 42px);
+    }
+    .scratch { position: absolute; background: #070403; }
+    .s1 { width: 95px; height: 2px; top: 35%; left: 26%; transform: rotate(-4deg); }
+    .s2 { width: 130px; height: 2px; top: 62%; left: 58%; transform: rotate(1deg); }
+    .table-edge {
+      width: 100%;
+      height: 6vh;
+      border-top: 2px solid #422c1e;
+      background: linear-gradient(180deg, #291b12 0%, #140c08 40%, #070402 100%);
+    }
+
+    #creepyCandle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: absolute;
+      bottom: 21vh;
+      right: 12%;
+      z-index: 6;
+      filter: drop-shadow(0 0 25px rgba(255, 80, 0, 0.25));
+      cursor: pointer;
+    }
+    .flame {
+      width: 18px;
+      height: 42px;
+      background: radial-gradient(ellipse at bottom, #4b6cb7 0%, #ffae00 45%, #ff4500 85%, transparent 100%);
+      border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+      box-shadow: 0 0 25px #ff6600, 0 0 60px #ff2200;
+      animation: flicker 0.14s infinite alternate;
+      transform-origin: bottom center;
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+    .wick {
+      width: 3px;
+      height: 14px;
+      background: #1a1a1a;
+      transform: rotate(15deg);
+      margin-bottom: -2px;
+      z-index: 1;
+    }
+    .wax {
+      width: 46px;
+      height: 150px;
+      background: linear-gradient(90deg, #6e685f 0%, #b5ada0 40%, #8a8275 85%, #4a453e 100%);
+      border-radius: 8px 14px 4px 4px;
+      position: relative;
+      box-shadow: inset 0 12px 18px rgba(0, 0, 0, 0.85);
+    }
+    .drip { position: absolute; background: #9e9689; border-radius: 0 0 8px 8px; }
+    .d1 { width: 9px; height: 55px; left: 4px; top: 4px; }
+    .d2 { width: 7px; height: 85px; right: 6px; top: 2px; }
+    .holder-dish {
+      width: 110px;
+      height: 14px;
+      background: linear-gradient(180deg, #3a322d 0%, #171412 100%);
+      border-radius: 50%;
+      border-top: 2px solid #594a42;
+      margin-top: -4px;
+    }
+    .holder-stem {
+      width: 16px;
+      height: 45px;
+      background: linear-gradient(90deg, #171412, #3d332c, #120f0e);
+      margin-top: -4px;
+    }
+    .holder-base {
+      width: 85px;
+      height: 18px;
+      background: linear-gradient(180deg, #332a24 0%, #0d0b0a 100%);
+      border-radius: 40% 40% 5px 5px;
+      margin-top: -2px;
+      box-shadow: -18px 8px 18px rgba(0, 0, 0, 0.98);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.03, 0.95) rotate(2deg); }
+    }
+
+    #darkOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 20;
+    }
+    #darkOverlay.active { opacity: 1; }
+    #creepyCandle.out .flame { opacity: 0 !important; animation: none; }
+    #creepyCandle.out { filter: none; }
+
+    #gfJournals {
+      position: absolute;
+      bottom: 6.5vh;
+      left: 7%;
+      width: 350px;
+      height: 230px;
+      z-index: 6;
+    }
+    .book-item {
+      position: absolute;
+      width: 330px;
+      perspective: 650px;
+    }
+    .book-cover {
+      width: 330px;
+      height: 195px;
+      background: linear-gradient(135deg, #6e1414 0%, #3b0707 100%);
+      border: 3px solid #240404;
+      border-radius: 8px 8px 2px 2px;
+      transform: rotateX(55deg);
+      transform-origin: bottom center;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .book-cover::before, .book-cover::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #e6c25a, #8c6814);
+    }
+    .book-cover::before { left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .book-cover::after { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+
+    .hand-emblem {
+      width: 92px;
+      height: 108px;
+      background: linear-gradient(180deg, #e6c25a 0%, #997319 100%);
+      border-radius: 15px 15px 28px 28px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #3d0808;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 48px;
+      transform: rotate(-90deg);
+      margin-top: 12px;
+    }
+    .hand-emblem::before {
+      content: '';
+      position: absolute;
+      top: -28px;
+      left: 4px;
+      width: 84px;
+      height: 30px;
+      background: repeating-linear-gradient(90deg, #e6c25a 0px, #d4ac3d 10px, transparent 10px, transparent 14.5px);
+      border-radius: 6px 6px 0 0;
+    }
+
+    .book-spine {
+      width: 330px;
+      height: 36px;
+      background: linear-gradient(180deg, #520d0d 0%, #2b0505 100%);
+      border: 2px solid #1a0303;
+      border-radius: 5px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #d4af37;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 20px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.96);
+    }
+    .book-spine::before, .book-spine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 10px;
+      height: 100%;
+      background: linear-gradient(90deg, #1f0303, #7a1818, #1f0303);
+    }
+    .book-spine::before { left: 42px; }
+    .book-spine::after { right: 42px; } 
+    .b-book1 { bottom: 0; left: 0; z-index: 1; cursor: pointer; transition: transform 0.2s; }
+    .b-book2 { bottom: 36px; left: 12px; z-index: 2; cursor: pointer; transition: transform 0.2s; }
+    .b-book3 { bottom: 72px; left: 5px; z-index: 3; cursor: pointer; transition: transform 0.2s; }
+    .b-book1:hover, .b-book2:hover { transform: translateX(-14px); }
+    .b-book3:hover { transform: translateY(-4px); }
+    #journalModal {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+      z-index: 100; justify-content: center; align-items: center; padding: 20px;
+    }
+    .open-book {
+      width: 780px; max-width: 95vw; height: 480px; max-height: 82vh;
+      background: #4a0b0b; border: 8px solid #2b0505; border-radius: 12px;
+      box-shadow: 0 25px 60px #000; display: flex; position: relative; padding: 14px; gap: 6px;
+    }
+    .book-page {
+      flex: 1; background: radial-gradient(circle at center, #ebd6a7 0%, #cfb176 85%, #a8874c 100%);
+      border-radius: 4px; padding: 22px; box-shadow: inset 0 0 30px rgba(75, 45, 10, 0.55);
+      color: #2c1808; font-family: Georgia, serif; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .page-title { font-size: 19px; font-weight: bold; border-bottom: 2px solid #593315; padding-bottom: 6px; margin-bottom: 10px; }
+    .page-text { font-size: 15px; line-height: 1.5; margin: 0; }
+     .uv-secret {
+      margin-top: 12px;
+      padding: 4px 0;
+      color: transparent;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 14px;
+      transition: 0.4s;
+      user-select: none;
+    }
+   .open-book.uv-active .uv-secret {
+      color: #8a2be2;
+      text-shadow: 0 0 8px rgba(170, 0, 255, 0.85), 0 0 14px rgba(138, 43, 226, 0.5);
+    }
+    .journal-controls {
+      position: absolute;
+      bottom: -46px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .j-btn {
+      background: #2b0505;
+      color: #e6c25a;
+      border: 2px solid #8c6814;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .j-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+      /* Подсветка уже нажатого (активированного) символа */
+    .zodiac-spot.activated {
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.85) 0%, rgba(0, 119, 255, 0.3) 70%) !important;
+      border: 2px solid #ffffff !important;
+      box-shadow: 0 0 25px #00e5ff, 0 0 45px #0077ff !important;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    /* Вспышка всего экрана перед титрами */
+    #zodiacFlash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, #ffffff 0%, #00e5ff 50%, #001a33 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      transition: opacity 0.8s ease-in-out;
+    }
+    #zodiacFlash.active {
+      opacity: 1;
+    }
+
+    /* Экран финальных титров и опенинга */
+    #creditsScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 250;
+      overflow: hidden;
+      color: #e6c25a;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+   .credits-roll {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 650px;
+}
+
+@keyframes rollUp {
+  0% {
+    top: 100%;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    top: 0%;
+    transform: translate(-50%, -100%);
+  }
+}
+    .credits-title {
+      font-size: 42px;
+      font-weight: bold;
+      color: #ffae00;
+      text-shadow: 0 0 20px rgba(255, 174, 0, 0.7);
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+    }
+    .credits-block {
+      margin-bottom: 32px;
+    }
+    .credits-role {
+      font-size: 14px;
+      color: #00e5ff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .credits-name {
+      font-size: 24px;
+      color: #fff8e7;
+    }
+    #skipCreditsBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(20, 20, 20, 0.85);
+      color: #e6c25a;
+      border: 2px solid #8c6814;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 260;
+    }
+     .zodiac-spot {
+      position: fixed !important;
+      width: 68px !important;
+      height: 68px !important;
+      border-radius: 50% !important;
+      transform: translate(-50%, -50%);
+      cursor: pointer !important;
+      z-index: 20 !important;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.25) 0%, transparent 70%) !important;
+      border: 2px dashed rgba(0, 229, 255, 0.5) !important;
+      display: block !important;
+    }
+    .zodiac-spot:hover {
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.55) 0%, transparent 75%) !important;
+      box-shadow: 0 0 20px #00e5ff !important;
+    }
+      /* Облик кружка после нажатия: превращается в портрет героя */
+    .zodiac-spot.activated {
+      width: 78px !important;
+      height: 78px !important;
+      background: radial-gradient(circle, #1a3a52 0%, #07131f 100%) !important;
+      border: 3px solid #ffae00 !important;
+      box-shadow: 0 0 22px #00e5ff, 0 0 40px rgba(255, 174, 0, 0.75) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      animation: heroPop 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+      overflow: hidden !important;
+    }
+
+    @keyframes heroPop {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(-15deg); }
+      100% { transform: translate(-50%, -50%) scale(1.08) rotate(0deg); }
+    }
+
+     .spot-hero-face {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 2px 4px #000);
+    }
+    .spot-hero-face svg {
+      width: 100%;
+      height: 100%;
+    }  
+/* Широкий стол от правого края шкафа до правого края экрана */
+.bunker-desk-area {
+  position: absolute;
+  bottom: 20px;
+  left: calc(28vw + 45px); /* Начинается сразу после шкафа */
+  right: 25px;             /* Тянется до самого правого края */
+  width: auto;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 510;            /* Чуть ниже таблички (у таблички сделаем z-index выше, чтобы кнопки нажимались) */
+  pointer-events: none;    /* Чтобы сквозь пустое пространство под столом нажималась кнопка выхода */
+  font-family: 'Courier New', monospace;
+}
+
+/* Крупный ноутбук на столе */
+.mcg-laptop {
+  width: 260px;            /* Увеличили с 150px до 260px */
+  cursor: pointer;
+  pointer-events: auto;    /* Сам ноутбук кликабельный */
+  transition: transform 0.25s ease;
+  margin-bottom: -3px;
+  z-index: 2;
+}
+
+.mcg-laptop:hover {
+  transform: scale(1.05);
+}
+
+.laptop-lid {
+  width: 236px;            /* Увеличили крышку */
+  height: 150px;           /* Увеличили экран */
+  margin: 0 auto;
+  background: #b0bec5;
+  border: 6px solid #546e7a;
+  border-radius: 8px 8px 0 0;
+  padding: 8px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 0 25px rgba(0, 255, 102, 0.3);
+}
+
+.laptop-mini-screen {
+  width: 100%;
+  height: 100%;
+  background: #05140d;
+  color: #ff3d00;
+  font-size: 14px;         /* Крупный текст на экране ноутбука */
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.mcg-sticker {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  background: #ffd54f;
+  color: #000;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.laptop-base {
+  width: 260px;            /* Увеличили основание клавиатуры */
+  height: 16px;
+  background: linear-gradient(180deg, #cfd8dc, #78909c);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Массивная столешница */
+.bunker-desk-top {
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(180deg, #546e7a, #37474f);
+  border: 4px solid #263238;
+  border-radius: 6px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.85);
+}
+
+/* Высокие ножки, чтобы зелёная надпись свободно помещалась ПОД столом */
+.bunker-desk-legs {
+  width: 94%;
+  height: 310px;           /* Подняли стол высоко вверх */
+  display: flex;
+  justify-content: space-between;
+}
+
+.desk-leg {
+  width: 26px;
+  height: 100%;
+  background: #263238;
+  border-left: 3px solid #455a64;
+  border-right: 3px solid #102027;
+}
+.bunker-overlay {
+  position: relative;
+  left: 14vw;              /* Сдвигаем в центр пространства под столом */
+  max-width: 480px;
+  z-index: 515;
+}
+
+/* Всплывающее окно ноутбука */
+.laptop-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+}
+
+.laptop-window {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  background: #0a1914;
+  border: 4px solid #78909c;
+  border-radius: 10px;
+  padding: 25px;
+  color: #00ff66;
+  text-align: center;
+  box-shadow: 0 0 35px rgba(0, 255, 102, 0.35);
+}
+
+.close-laptop-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  color: #ff5252;
+  border: 1px solid #ff5252;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+
+.laptop-header {
+  font-size: 13px;
+  color: #b0bec5;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #263238;
+  padding-bottom: 8px;
+}
+
+.laptop-timer-display {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff3d00;
+  text-shadow: 0 0 10px rgba(255, 61, 0, 0.6);
+  margin-bottom: 15px;
+}
+
+.laptop-prompt {
+  font-size: 13px;
+  margin-bottom: 15px;
+  color: #e0f2f1;
+}
+
+.laptop-input-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.laptop-input-row input {
+  background: #000;
+  border: 2px solid #00ff66;
+  color: #00ff66;
+  font-family: inherit;
+  font-size: 18px;
+  padding: 6px 12px;
+  text-align: center;
+  text-transform: uppercase;
+  width: 200px;
+}
+
+.laptop-input-row button {
+  background: #00ff66;
+  color: #000;
+  border: none;
+  font-family: inherit;
+  font-weight: bold;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.laptop-status {
+  min-height: 24px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.symbol-hotspot {
+  z-index: 95 !important;
+  pointer-events: auto !important;
+}
+.axis-btn {
+  top: 78.5%;
+  left: 91.5%;
+  width: 24px;
+  height: 54px;
+  border-radius: 12px;
+}
+.obs-glass {
+  justify-content: space-evenly !important;
+}
+.obs-window {
+  cursor: default !important;
+}
+.empty-capsule-text {
+  color: rgba(0, 229, 255, 0.45);
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.4;
+}
+/* Ряд предметов поверх столешницы */
+.desk-items-row {
+  width: 92%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: -3px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.desk-left-items, .desk-right-items {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+/* Разбросанные чертежи слева от ноутбука */
+.bunker-blueprints {
+  position: relative;
+  width: 145px;
+  height: 44px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.bunker-blueprints:hover {
+  transform: scale(1.06);
+}
+.bp-sheet {
+  position: absolute;
+  width: 138px;
+  height: 38px;
+  background: #0d47a1;
+  border: 3px solid #82b1ff;
+  color: #e3f2fd;
+  font-size: 13px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.1;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
+}
+.bp-back { transform: rotate(-6deg); top: -7px; left: -5px; background: #1565c0; }
+.bp-front { transform: rotate(3deg); top: 0; left: 4px; }
+
+/* Крупная кружка с кофе McG */
+.mcg-mug {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.mcg-mug:hover {
+  transform: translateY(-4px);
+}
+.mug-body {
+  width: 58px;
+  height: 68px;
+  background: linear-gradient(90deg, #eceff1, #ffffff, #cfd8dc);
+  border: 3px solid #546e7a;
+  border-radius: 5px 5px 10px 10px;
+  color: #b71c1c;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.75);
+}
+.mug-handle {
+  width: 16px;
+  height: 34px;
+  border: 5px solid #cfd8dc;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  margin-left: -3px;
+}
+.mug-steam {
+  position: absolute;
+  top: -28px;
+  left: 18px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.5s;
+}
+.mug-steam.active {
+  opacity: 1;
+  transform: translateY(-8px);
+}
+
+/* Крупный УФ-фонарик Автора справа от ноутбука */
+.uv-torch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 6px;
+  transition: transform 0.2s;
+}
+.uv-torch:hover {
+  transform: scale(1.06);
+}
+.torch-body {
+  width: 118px;
+  height: 38px;
+  background: linear-gradient(180deg, #455a64, #263238);
+  border: 3px solid #90a4ae;
+  border-radius: 6px 0 0 6px;
+  color: #e040fb;
+  font-size: 16px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 2px;
+}
+.torch-head {
+  width: 30px;
+  height: 48px;
+  background: #37474f;
+  border: 3px solid #b0bec5;
+  border-radius: 3px 8px 8px 3px;
+}
+.torch-beam {
+  width: 0;
+  height: 0;
+  border-top: 38px solid transparent;
+  border-bottom: 38px solid transparent;
+  border-right: 120px solid rgba(170, 0, 255, 0.38);
+  margin-left: -3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.uv-torch.on .torch-beam {
+  opacity: 1;
+}
+.uv-torch.on .torch-body {
+  box-shadow: 0 0 20px #d500f9;
+  border-color: #ea80fc;
+    border-color: #ea80fc;
+}
+
+/* Ультрафиолетовый режим бункера */
+#scene3.bunker-uv-active::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(98, 0, 234, 0.22);
+  pointer-events: none;
+  z-index: 600;
+}
+
+.bunker-uv-secret {
+  position: absolute;
+  color: #ea80fc;
+  font-size: 13px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #d500f9, 0 0 20px #aa00ff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+#scene3.bunker-uv-active .bunker-uv-secret {
+  opacity: 1;
+}
+/* 1. Увеличенный кинжал с бумажкой на месте старой записки (по центру левее статуэтки) */
+#billDagger {
+  position: absolute !important;
+  bottom: 10.5vh !important;
+  left: 41.5% !important;
+  width: 92px !important;
+  height: 175px !important;
+  z-index: 8 !important;
+  cursor: pointer !important;
+  transform: rotate(-7deg) !important;
+  filter: drop-shadow(-6px 10px 12px rgba(0, 0, 0, 0.95));
+  transition: transform 0.2s;
+}
+
+#billDagger:hover {
+  transform: rotate(-4deg) scale(1.06) !important;
+}
+
+.pinned-parchment {
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 16px !important;
+  width: 118px !important;
+  background: #e6cfa1;
+  border: 1px solid #5d4037;
+  color: #3e2723;
+  font-family: 'Courier New', monospace;
+  font-size: 11px !important;
+  font-weight: bold;
+  padding: 8px 10px !important;
+  transform: rotate(12deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+/* 2. Увеличенный плакат с Биллом между окном и картиной */
+#billPoster {
+  position: absolute !important;
+  top: 8.5vh !important;
+  left: 50.5% !important;
+  transform: translateX(-50%) rotate(-1.5deg) !important;
+  width: 215px !important;
+  height: 280px !important;
+  background: #1b2618;
+  border: 8px solid #4e342e !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9);
+  z-index: 2 !important;
+  cursor: pointer !important;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+#billPoster:hover {
+  transform: translateX(-50%) rotate(0deg) scale(1.04) !important;
+}
+
+#billPoster.burning {
+  box-shadow: 0 0 30px #ff9100, 0 0 55px #ff3d00 !important;
+}
+
+.poster-inner {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #334729 0%, #0d140a 100%);
+}
+
+/* 3. Увеличенная золотая статуэтка Билла на столе */
+#billStatue {
+  position: absolute !important;
+  bottom: 19.5vh !important;
+  left: 50.5% !important;
+  width: 148px !important;
+  height: 190px !important;
+  z-index: 7 !important;
+  cursor: pointer !important;
+  filter: drop-shadow(-8px 12px 16px rgba(0, 0, 0, 0.95));
+  transition: transform 0.25s, filter 0.3s;
+}
+
+#billStatue:hover {
+  transform: scale(1.06) !important;
+}
+
+#billStatue.glowing {
+  filter: drop-shadow(0 0 22px #ffd54f) drop-shadow(0 0 40px #ff6f00) !important;
+  transform: translateY(-6px) scale(1.08) !important;
+}
+  </style>
+</head>
+<body id="pageBody">
+ <button id="bgBtn">Тут нет секретов</button>
+   <!-- 10 интерактивных точек по кругу зодиака на 1-ом фоне -->
+  <div id="zodiacLayer">
+    <div class="zodiac-spot" data-hero="mcgucket" style="top: 6.5%; left: 43.2%;"></div>
+    <div class="zodiac-spot" data-hero="soos" style="top: 6.5%; left: 56.8%;"></div>
+    <div class="zodiac-spot" data-hero="wendy" style="top: 23.5%; left: 67.8%;"></div>
+    <div class="zodiac-spot" data-hero="stan" style="top: 50.5%; left: 71.5%;"></div>
+    <div class="zodiac-spot" data-hero="dipper" style="top: 77.5%; left: 67.8%;"></div>
+    <div class="zodiac-spot" data-hero="gideon" style="top: 93.5%; left: 56.8%;"></div>
+    <div class="zodiac-spot" data-hero="ford" style="top: 93.5%; left: 43.2%;"></div>
+    <div class="zodiac-spot" data-hero="pacifica" style="top: 77.5%; left: 32.2%;"></div>
+    <div class="zodiac-spot" data-hero="mabel" style="top: 50.5%; left: 28.5%;"></div>
+    <div class="zodiac-spot" data-hero="robbie" style="top: 23.5%; left: 32.2%;"></div>
+  </div>
+  <!-- Кликабельная зона на шифр справа снизу на 1-м фоне -->
+    <div id="cipherSpot" title="Осмотреть странную надпись"></div>
+  <!-- Окно с подсказкой при клике на шифр -->
+  <div id="cipherModal">
+    <div class="cipher-box">
+      <div style="font-size: 13px; opacity: 0.8;">ОБНАРУЖЕН ЗАШИФРОВАННЫЙ ТЕКСТ:</div>
+      <div class="cipher-code-badge">VWDQ LV QRW ZKDW KH VHHPV</div>
+      <p style="font-size: 15px; line-height: 1.5; margin: 0 0 16px; color: #b8ffd6;">
+        Больше информации вы узнаете на компьютере 
+      </p>
+      <button id="closeCipherBtn">✖ Понятно</button>
+    </div>
+  </div>
+  <!-- Всплывающая карточка героя -->
+  <div id="zodiacCard">
+    <div class="z-card-box">
+      <div class="z-symbol-icon" id="zIcon">🖐️</div>
+      <h3 class="z-hero-name" id="zName">Стэнфорд Пайнс</h3>
+      <p class="z-hero-desc" id="zDesc">Автор трёх дневников и создатель межпространственного портала.</p>
+      <button id="closeZCardBtn">✖ Закрыть</button>
+    </div>
+  </div>
+ <!-- Вспышка при сборе всех 10 символов -->
+  <div id="zodiacFlash"></div>
+
+  <!-- Финальные титры -->
+  <div id="creditsScreen">
+  <audio id="openingAudio" src="music.mp3" preload="metadata"></audio>
+  <div class="credits-roll" id="creditsRoll">
+    <h2>GRAVITY FALLS</h2>
+    <p>СОЗДАТЕЛЬ СЕРИАЛА — АЛЕКС ХИРШ</p>
+    <br>
+    <h3>РАЗРАБОТЧИК ИГРЫ</h3>
+<p>Ивакин Алексей Александрович</p>
+<br>
+    <h3>В ГЛАВНЫХ РОЛЯХ</h3>
+    <p>Диппер Пайнс — Джейсон Риттер</p>
+    <p>Мэйбл Пайнс — Кристен Шаал</p>
+    <p>Дядя Стэн — Алекс Хирш</p>
+    <p>Форд Пайнс — Дж. К. Симмонс</p>
+    <p>Зус Рамирез — Алекс Хирш</p>
+    <p>Венди Кордрой — Линда Карделлини</p>
+    <p>Билл Шифр — Алекс Хирш</p>
+    <p>Старик Макгакет — Алекс Хирш</p>
+    <p>Пухля — Ди Брэдли Бейкер</p>
+    <br>
+    <h3>ЖИТЕЛИ ГРАВИТИ ФОЛЗ</h3>
+    <p>Пасифика Нортвест — Джеки Бускарино</p>
+    <p>Малыш Гидеон — Туроп Ван Орман</p>
+    <p>Робби Валентино — Ти Джей Миллер</p>
+    <p>Шериф Блабс — Кевин Майкл Ричардсон</p>
+    <p>Заместитель Дурланд — Кит Фергюсон</p>
+    <p>Ленивая Сьюзан — Дженнифер Кулидж</p>
+    <p>Кэнди Чиу — Ники Янг</p>
+    <p>Гренда — Карл Фаруоло</p>
+    <br>
+    <h3>ЗАФИКСИРОВАННЫЕ АНОМАЛИИ</h3>
+    <p>Гномы (Шмебьюлок и Джефф)</p>
+    <p>Мультимедведь • Живогрыз • Прячущийся</p>
+    <p>Шейпшифтер • Призрак поместья Нортвестов</p>
+    <p>Рамбл Макскёрмиш • Гиффани • Дитя Времени</p>
+    <br>
+    <h3>ОСОБАЯ БЛАГОДАРНОСТЬ</h3>
+    <p>Хижина Чудес • Гравити Фолз, Орегон</p>
+    <p>Общество Слепого Ока</p>
+    <p>Авторы Дневников №1, №2 и №3</p>
+    <br>
+    <h3>КОМПОЗИТОР</h3>
+    <p>Брэд Брик (Brad Breeck)</p>
+    <br>
+    <p class="credits-cipher">ELOO LV ZDWFKLQJ</p>
+    <p class="credits-cipher">QHYHU WUXVW DQBRQH</p>
+    <p class="credits-cipher">20-8-5   5-14-4</p>
+  </div>
+  <div id="seeYouNextSummer">УВИДИМСЯ СЛЕДУЮЩИМ ЛЕТОМ!</div>
+  
+  <div id="postCreditsScene">
+    <div class="bill-triangle">
+      <span class="b-eye"></span>
+    </div>
+    <p class="axolotl-text">«A-X-O-L-O-T-L! МОЁ ВРЕМЯ ПРИШЛО ВЕРНУТЬСЯ!»</p>
+    <p class="axolotl-sub">ОН ВСЁ ЕЩЁ ЗДЕСЬ...</p>
+  </div>
+  <button id="skipCreditsBtn">✖ Закрыть титры</button>
+</div>
+  <div id="scene2">
+    <div id="table">
+      <div class="table-top"><div class="scratch s1"></div><div class="scratch s2"></div></div>
+      <div class="table-edge"></div>
+    </div>
+    <!-- 3-я сцена: Подземный бункер Автора -->
+<div id="scene3" style="display: none;">
+  <div class="bunker-overlay">
+    <h2 class="bunker-title">СЕКРЕТНЫЙ БУНКЕР • УРОВЕНЬ -3</h2>
+    <p class="bunker-desc">Система безопасности отключена. Вы вошли в лабораторию Автора.</p>
+    <button id="exitBunkerBtn" onclick="exitBunker()">⬅ Вернуться в хижину</button>
+     </div>
+<!-- Шкаф с консервами, а на крыше шкафа лежит Конфетная выдавалка -->
+<div id="stanCupboard" class="stan-cupboard">
+  <!-- Конфетная выдавалка с котом стоит СВЕРХУ на шкафу -->
+ <div class="cupboard-top-area">
+  <div class="cat-dispenser" onclick="pressCatCandy()" title="Нажать на собаку в цилиндре">
+    <div id="catHead" class="dog-tophat-head">🎩<br>🐶</div>
+    <div class="cat-body">
+      <div class="maker-title">КОНФЕТНАЯ ВЫДАВАЛКА</div>
+      <div class="maker-spout"></div>
+    </div>
+  </div>
+  <div id="droppedCandy" class="dropped-candy"></div>
+</div>
+
+  <div class="cupboard-title">ЗАПАСЫ СТЭНА</div>
+
+  <!-- Верхняя полка с банками бобов -->
+  <div class="cupboard-shelf">
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+  </div>
+
+  <!-- Нижняя полка с банками бобов -->
+  <div class="cupboard-shelf bottom-shelf">
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+    <div class="bean-can" onclick="shakeBeans(this)" title="Банка бобов Стэна">БОБЫ</div>
+     </div>
+  </div>
+    <!-- Лабораторный стол с ноутбуком, чертежами, кружкой и УФ-фонариком -->
+  <div id="bunkerDeskArea" class="bunker-desk-area">
+    <div class="desk-items-row">
+      <!-- Слева: чертежи и кружка McG -->
+      <div class="desk-left-items">
+        <div class="bunker-blueprints" onclick="openBlueprintModal()" title="Изучить чертежи на столе">
+          <div class="bp-sheet bp-back"></div>
+          <div class="bp-sheet bp-front">📐<br>СХЕМА</div>
+        </div>
+        <div class="mcg-mug" onclick="sipCoffee()" title="Кружка Макгакета">
+          <div id="mugSteam" class="mug-steam">♨</div>
+          <div class="mug-body">McG</div>
+          <div class="mug-handle"></div>
+        </div>
+      </div>
+
+      <!-- По центру: ноутбук -->
+      <div class="mcg-laptop" onclick="openLaptopModal()" title="Осмотреть ноутбук">
+        <div class="laptop-lid">
+          <div class="laptop-mini-screen">
+            <span>⚠ ВВЕДИТЕ ПАРОЛЬ</span>
+            <span class="mini-timer">00:04:59</span>
+          </div>
+          <div class="mcg-sticker">McG</div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+
+      <!-- Справа: УФ-фонарик Автора -->
+      <div class="desk-right-items">
+        <div id="bunkerUvTorch" class="uv-torch" onclick="toggleBunkerUV()" title="Включить/выключить УФ-фонарик">
+          <div class="torch-body">UV</div>
+          <div class="torch-head"></div>
+          <div class="torch-beam"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Столешница и ножки стола -->
+    <div class="bunker-desk-top"></div>
+    <div class="bunker-desk-legs">
+      <div class="desk-leg"></div>
+      <div class="desk-leg"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее окно с увеличенным чертежом со стола -->
+  <div id="blueprintModal" class="laptop-modal" style="display: none;">
+    <div class="laptop-window" style="border-color: #00e5ff; color: #00e5ff; background: #041524;">
+      <button class="close-laptop-btn" onclick="closeBlueprintModal()">✖</button>
+      <div class="laptop-header" style="color: #80deea;">СЕКРЕТНЫЙ ЧЕРТЁЖ • ЛАБОРАТОРИЯ УРОВНЯ -3</div>
+      <p style="font-size: 13px; text-align: left; line-height: 1.5; color: #e0f7fa;">
+        <b>ЗАПИСЬ АВТОРА (СТЭНФОРД ПАЙНС):</b><br>
+        • Образец №210 (Шейпшифтер) способен принимать облик любого живого существа.<br>
+        • Камера удерживается при температуре <b>-196°C</b>.<br>
+        • <i>Подсказка для доступа к ноутбуку:</i> пароль состоит из 8 букв — моё полное имя (<b>STANFORD</b>).<br>
+        • Наведите <b>УФ-фонарик</b> справа на столе, чтобы проверить стекло криокамеры!
+      </p>
+    </div>
+  </div>
+
+  <!-- Всплывающий экран ноутбука при клике -->
+  <div id="laptopModal" class="laptop-modal" style="display: none;">
+    <div class="laptop-window">
+      <button class="close-laptop-btn" onclick="closeLaptopModal()">✖</button>
+      <div class="laptop-header">СИСТЕМА ЗАЩИТЫ ДАННЫХ • McGUCKET LABS</div>
+      <div class="laptop-timer-display" id="laptopCountdown">ОСТАЛОСЬ ВРЕМЕНИ: 04:59</div>
+      <p class="laptop-prompt">ВВЕДИТЕ 8-ЗНАЧНЫЙ ПАРОЛЬ ДЛЯ ОТМЕНЫ УДАЛЕНИЯ ФАЙЛОВ:</p>
+         <div class="laptop-input-row">
+        <input type="text" id="laptopPassInput" maxlength="15" placeholder="_ _ _ _ _ _ _ _" autocomplete="off">
+        <button onclick="checkLaptopPassword()">ВВОД</button>
+      </div>
+      <div id="laptopStatusMsg" class="laptop-status"></div>
+    </div>
+  </div>
+   <!-- Смотровое окно с криогенной камерой Шейпшифтера -->
+      <!-- Смотровое окно с криогенными камерами -->
+  <div id="obsWindow" class="obs-window">
+    <div class="obs-frame-header">
+      <span>СЕКТОР B • КРИОГЕННАЯ КАМЕРА #210</span>
+      <span id="cryoTemp" class="cryo-temp">-196°C • ЗАМОРОЗКА АКТИВНА</span>
+    </div>
+    <div class="obs-glass">
+       <!-- Скрытые УФ-надписи на стекле смотрового окна (видны только при включении фонарика!) -->
+      <div class="bunker-uv-secret" style="top: 14px; left: 22px;">ОСТОРОЖНО: ОН МЕНЯЕТ ОБЛИК!</div>
+      <div class="bunker-uv-secret" style="bottom: 14px; right: 24px;">БИЛЛ ВСЁ ВИДИТ • 618</div>
+      <!-- 1. Левая криогенная камера -->
+      <div class="cryo-capsule">
+        <div class="ice-block">
+          <div class="empty-capsule-text">ОБРАЗЕЦ #208<br>[ПУСТО]</div>
+        </div>
+        <div class="capsule-tag">КАМЕРА №1</div>
+      </div>
+
+      <!-- 2. Центральная криогенная камера с Шейпшифтером -->
+      <div class="cryo-capsule">
+        <div class="ice-block">
+          <div id="shapeshifterSilhouette" class="shapeshifter-body" onclick="checkCryoChamber()" style="cursor: pointer;" title="Осмотреть Шейпшифтера">
+            <div class="ss-head">
+              <span class="ss-eye"></span>
+              <span class="ss-eye"></span>
+            </div>
+          </div>
+        </div>
+        <div class="capsule-tag">ОБЪЕКТ: ШЕЙПШИФТЕР</div>
+      </div>
+
+      <!-- 3. Правая криогенная камера -->
+      <div class="cryo-capsule">
+        <div class="ice-block">
+          <div class="empty-capsule-text">ОБРАЗЕЦ #209<br>[ОШИБКА]</div>
+        </div>
+        <div class="capsule-tag">КАМЕРА №3</div>
+      </div>
+  </div>
+  </div>
+  </div>
+    <svg id="eyeballJar" viewBox="0 0 90 135" title="Постучать по банке">
+      <defs>
+        <linearGradient id="jarLiquid" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="rgba(22, 85, 58, 0.78)"/>
+          <stop offset="50%" stop-color="rgba(42, 138, 92, 0.65)"/>
+          <stop offset="100%" stop-color="rgba(16, 62, 42, 0.85)"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Пробковая крышка и ободок банки -->
+      <rect x="24" y="4" width="42" height="14" rx="3" fill="#7a5230" stroke="#24160b" stroke-width="2"/>
+      <rect x="19" y="16" width="52" height="8" rx="3" fill="#4f5b61" stroke="#181c1f" stroke-width="2"/>
+
+      <!-- Жидкость внутри банки -->
+      <path d="M 14 34 L 76 34 L 76 120 Q 76 128 68 128 L 22 128 Q 14 128 14 120 Z" fill="url(#jarLiquid)"/>
+      <!-- Поверхность жидкости -->
+      <ellipse cx="45" cy="34" rx="31" ry="4" fill="rgba(95, 210, 150, 0.45)"/>
+
+      <!-- Пузырьки воздуха -->
+      <circle cx="24" cy="55" r="2.5" fill="rgba(180, 255, 220, 0.45)"/>
+      <circle cx="65" cy="48" r="2" fill="rgba(180, 255, 220, 0.4)"/>
+      <circle cx="62" cy="98" r="3" fill="rgba(180, 255, 220, 0.35)"/>
+
+      <!-- Плавающий глаз -->
+      <g class="jar-eye-float">
+        <!-- Нервный отросток (хвостик) -->
+        <path d="M 45 96 Q 40 110 47 118 M 45 96 Q 52 108 49 116" stroke="#8c2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Глазное яблоко -->
+        <circle cx="45" cy="78" r="20" fill="#e6dec8" stroke="#2b1e16" stroke-width="2"/>
+        <!-- Красные прожилки на белке -->
+        <path d="M 28 73 L 34 75 M 62 82 L 56 80 M 32 88 L 37 85" stroke="#b32424" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Радужка и зрачок (двигаются за курсором!) -->
+        <g id="jarPupil">
+          <circle cx="45" cy="78" r="9.5" fill="#2e75b6" stroke="#143759" stroke-width="1.5"/>
+          <circle cx="45" cy="78" r="4.5" fill="#080a0d"/>
+          <circle cx="42" cy="75" r="2" fill="#ffffff"/>
+        </g>
+      </g>
+      <!-- Стеклянный корпус банки и блики -->
+      <path d="M 21 24 L 69 24 L 77 36 L 77 120 Q 77 129 68 129 L 22 129 Q 13 129 13 120 L 13 36 Z" fill="none" stroke="rgba(190, 225, 235, 0.55)" stroke-width="2.5"/>
+      <path d="M 19 42 L 19 116" stroke="rgba(255, 255, 255, 0.35)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 71 46 L 71 95" stroke="rgba(255, 255, 255, 0.15)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+     <div id="mcgucketComp">
+      <div class="comp-top">
+        <div class="comp-label">McGUCKET LABS</div>
+        <div class="comp-screen">
+          <div id="compOutput">
+            <svg viewBox="0 0 100 85" style="width:82px;height:68px;filter:drop-shadow(0 0 6px #2eff82);">
+              <polygon points="50,8 12,66 88,66" fill="none" stroke="#39ff88" stroke-width="2.2"/>
+              <polygon points="50,8 34,50 88,66" fill="none" stroke="#39ff88" stroke-width="1.4" opacity="0.75"/>
+              <line x1="12" y1="66" x2="34" y2="50" stroke="#39ff88" stroke-width="1.4" opacity="0.75"/>
+            </svg>
+            <div style="font-size:9px;margin-top:2px;">СИСТЕМА ГОТОВА</div>
+          </div>
+        </div>
+        <div class="comp-keys">
+          <div class="comp-key"></div><div class="comp-key"></div><div class="comp-key"></div>
+        </div>
+      </div>
+      <div class="comp-base">
+        <input type="text" id="compInput" placeholder="ВВЕДИ КОД И ENTER..." autocomplete="off">
+        <div class="comp-controls-row">
+          <div class="comp-dial"></div>
+          <button id="compSubmitBtn">ВВОД</button>
+        </div>
+      </div>
+    </div>
+     <div id="table">
+      <div class="table-top"><div class="scratch s1"></div><div class="scratch s2"></div></div>
+      <div class="table-edge"></div>
+    </div>
+    <svg id="cobwebCorner" viewBox="0 0 260 360">
+      <g stroke="#7a8594" stroke-width="1" fill="none">
+        <line x1="0" y1="0" x2="245" y2="12" /><line x1="0" y1="0" x2="225" y2="85" /><line x1="0" y1="0" x2="185" y2="155" />
+        <line x1="0" y1="0" x2="125" y2="210" /><line x1="0" y1="0" x2="55" y2="240" /><line x1="0" y1="0" x2="8" y2="255" />
+        <path d="M 45 2 Q 38 18 42 16 Q 32 30 35 28 Q 22 40 24 38 Q 10 46 11 45 Q 3 48 2 48" />
+        <path d="M 95 4 Q 80 35 88 36 Q 68 62 72 60 Q 48 82 50 80 Q 22 95 22 94 Q 6 102 4 102" />
+        <path d="M 148 7 Q 125 52 135 51 Q 105 92 111 93 Q 74 126 76 127 Q 34 148 34 148 Q 8 158 5 158" />
+        <path d="M 200 10 Q 170 70 182 69 Q 142 122 149 124 Q 100 168 102 170 Q 46 198 46 198 Q 10 212 7 212" />
+        <path d="M 238 12 Q 204 84 218 82 Q 170 144 178 148 Q 120 198 122 204 Q 55 234 55 234 Q 12 248 8 248" />
+      </g>
+      <g class="spider-group">
+        <line class="spider-thread" x1="185" y1="30" x2="185" y2="238" stroke="#8a96a6" stroke-width="1" />
+        <g class="spider-body">
+          <ellipse cx="185" cy="242" rx="8" ry="11" fill="#08080a" stroke="#3b424d" stroke-width="0.8" />
+          <circle cx="185" cy="255" r="5" fill="#08080a" stroke="#3b424d" stroke-width="0.8" />
+          <circle cx="183" cy="258" r="1.2" fill="#ff2a2a" /><circle cx="187" cy="258" r="1.2" fill="#ff2a2a" />
+          <g stroke="#08080a" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M 181 252 L 168 243 L 163 255" /><path d="M 180 254 L 165 251 L 160 264" />
+            <path d="M 180 256 L 167 260 L 164 273" /><path d="M 181 258 L 171 267 L 170 278" />
+            <path d="M 189 252 L 202 243 L 207 255" /><path d="M 190 254 L 205 251 L 210 264" />
+            <path d="M 190 256 L 203 260 L 206 273" /><path d="M 189 258 L 199 267 L 200 278" />
+          </g>
+        </g>
+      </g>
+    </svg>
+     <div id="creepyWindow">
+      <div class="window-sky">
+        <div class="moon"></div>
+         <svg id="windowPortal" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="portalGlow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#00e5ff"/>
+              <stop offset="75%" stop-color="#0055ff" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#ffae00" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="105" r="90" fill="url(#portalGlow)"/>
+          <g class="portal-spin">
+            <polygon points="100,15 18,160 182,160" fill="none" stroke="#ffffff" stroke-width="5"/>
+            <polygon points="100,35 36,150 164,150" fill="none" stroke="#00e5ff" stroke-width="3"/>
+            <polygon points="100,55 54,140 146,140" fill="none" stroke="#ffae00" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="branch b1"></div><div class="branch b2"></div><div class="branch b3"></div>
+        <svg id="windowLurker" viewBox="0 0 150 185">
+          <path d="M 15 185 Q 20 135 52 125 Q 42 95 46 65 Q 50 22 75 20 Q 100 22 104 65 Q 108 95 98 125 Q 130 135 135 185 Z" fill="#030305" />
+          <ellipse cx="62" cy="64" rx="5.5" ry="3.5" fill="#ff1a1a" /><ellipse cx="88" cy="64" rx="5.5" ry="3.5" fill="#ff1a1a" />
+          <path d="M 55 88 Q 75 106 95 88 Q 75 96 55 88 Z" fill="#dcdcdc" />
+        </svg>
+      </div>
+      <div class="frame-v"></div><div class="frame-h"></div><div class="plank"></div><div class="windowsill"></div>
+    </div>
+
+    <div id="creepyCandle">
+      <div class="flame"></div><div class="wick"></div>
+      <div class="wax"><div class="drip d1"></div><div class="drip d2"></div></div>
+      <div class="holder-dish"></div><div class="holder-stem"></div><div class="holder-base"></div>
+    </div>
+       <div id="creepyPainting" title="Осмотреть портрет">
+      <div class="painting-canvas">
+        <!-- Обычный вид: загадочный портрет в раме -->
+        <svg viewBox="0 0 180 230" style="width:100%;height:100%;">
+          <!-- Силуэт фигуры в цилиндре -->
+          <path d="M 30 230 Q 38 165 72 155 L 72 135 L 108 135 L 108 155 Q 142 165 150 230 Z" fill="#17100b"/>
+          <ellipse cx="90" cy="105" rx="28" ry="35" fill="#1f160f"/>
+          <!-- Цилиндр -->
+          <rect x="55" y="72" width="70" height="7" rx="2" fill="#0d0906"/>
+          <rect x="68" y="34" width="44" height="40" fill="#0d0906"/>
+          <!-- Золотая рамка треугольника на фоне -->
+          <polygon points="90,22 25,185 155,185" fill="none" stroke="#8c6814" stroke-width="1.5" opacity="0.35"/>
+        </svg>
+
+        <!-- Скрытый режим при клике: жуткий взгляд -->
+        <div class="painting-scare">
+          <svg viewBox="0 0 180 230" style="width:100%;height:100%;">
+            <polygon points="90,28 24,185 156,185" fill="#d4af37" stroke="#ffae00" stroke-width="2"/>
+            <!-- Огромный глаз -->
+            <ellipse cx="90" cy="118" rx="34" ry="20" fill="#fff7d6" stroke="#1a0000" stroke-width="3"/>
+            <ellipse cx="90" cy="118" rx="7" ry="18" fill="#000"/>
+            <!-- Цилиндр и бабочка -->
+            <rect x="76" y="4" width="28" height="24" fill="#0a0a0a"/>
+            <rect x="66" y="25" width="48" height="5" fill="#0a0a0a"/>
+            <polygon points="74,195 90,203 74,211" fill="#0a0a0a"/>
+            <polygon points="106,195 90,203 106,211" fill="#0a0a0a"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+   <svg id="creepySkull" viewBox="0 0 180 200">
+      <!-- Нижняя челюсть (сдвинута вправо по повороту головы) -->
+      <path d="M 48 134 L 58 172 Q 105 182 152 170 L 160 142 L 144 140 L 138 156 L 74 154 L 62 130 Z" fill="#8f8778" stroke="#1a1612" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Нижние зубы -->
+      <rect x="84" y="144" width="12" height="15" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <rect x="98" y="145" width="13" height="15" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <rect x="113" y="145" width="13" height="15" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <rect x="128" y="144" width="11" height="15" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+
+      <!-- Основной череп с массивным затылком слева (настоящий разворот в 3/4 вправо) -->
+      <path d="M 22 92 C 12 36, 62 12, 114 22 C 146 28, 162 50, 160 72 L 168 98 L 160 112 L 164 136 L 74 136 L 54 124 L 26 116 Z" fill="#b8b09c" stroke="#1a1612" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Скула и тень на левой (боковой) стороне черепа -->
+      <path d="M 26 106 L 64 112 L 74 132 L 32 124 Z" fill="#8c8474" stroke="#1a1612" stroke-width="2.5"/>
+
+      <!-- Левая (ближняя к нам, крупная) глазница -->
+      <ellipse cx="96" cy="90" rx="18" ry="17" fill="#120f0c" transform="rotate(-6 96 90)"/>
+
+      <!-- Правая (дальняя, суженная в перспективе) глазница -->
+      <ellipse cx="142" cy="92" rx="12" ry="16" fill="#120f0c" transform="rotate(6 142 92)"/>
+
+      <!-- Светящийся глаз в правой глазнице (открывается при клике) -->
+      <g class="skull-eye-glow">
+        <circle cx="142" cy="92" r="9.5" fill="#ffae00"/>
+        <ellipse cx="142" cy="92" rx="2.6" ry="8" fill="#1a0000"/>
+        <circle cx="140" cy="88" r="1.8" fill="#ffffff"/>
+      </g>
+
+      <!-- Нос (смещён к правому краю лица) -->
+      <path d="M 124 104 L 118 122 L 126 119 L 132 122 Z" fill="#120f0c"/>
+
+      <!-- Верхние зубы + золотой зуб (смещены вправо) -->
+      <rect x="76" y="128" width="12" height="16" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <!-- Золотой зуб -->
+      <rect x="90" y="128" width="13" height="17" rx="2" fill="#e6c25a" stroke="#1a1612" stroke-width="2"/>
+      <!-- Промежуток без зуба -->
+      <rect x="116" y="128" width="14" height="18" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <rect x="132" y="128" width="14" height="18" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+      <rect x="148" y="127" width="11" height="16" rx="2" fill="#b8b09c" stroke="#1a1612" stroke-width="2"/>
+    </svg>
+      <!-- 1. Кинжал Билла, прикалывающий записку к столу (2-й фон) -->
+  <div id="billDagger" onclick="daggerAction()" title="Кинжал с печатью Билла">
+    <div class="pinned-parchment">«НЕ ДОВЕРЯЙ НИКОМУ»</div>
+    <svg viewBox="0 0 60 130" class="dagger-svg">
+      <!-- Рукоять и навершие -->
+      <rect x="14" y="4" width="32" height="7" rx="2" fill="#263238" stroke="#000" stroke-width="2"/>
+      <path d="M23 11 L37 11 L35 44 L25 44 Z" fill="#37474f" stroke="#000" stroke-width="2"/>
+      <!-- Гарда -->
+      <path d="M10 46 Q30 38 50 46 L48 52 Q30 45 12 52 Z" fill="#263238" stroke="#000" stroke-width="2"/>
+      <!-- Пята клинка со знаком Билла и костями -->
+      <rect x="20" y="50" width="20" height="22" fill="#455a64" stroke="#000" stroke-width="1.5"/>
+      <polygon points="30,53 24,63 36,63" fill="#ffd54f"/>
+      <circle cx="30" cy="60" r="1.5" fill="#000"/>
+      <line x1="25" y1="67" x2="35" y2="69" stroke="#cfd8dc" stroke-width="1.5"/>
+      <line x1="35" y1="67" x2="25" y2="69" stroke="#cfd8dc" stroke-width="1.5"/>
+      <!-- Радужно-стальной клинок, воткнутый в стол -->
+      <polygon points="21,72 39,72 35,126 25,126" fill="url(#daggerBladeGrad)" stroke="#102027" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="daggerBladeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#37474f"/>
+          <stop offset="50%" stop-color="#80deea"/>
+          <stop offset="100%" stop-color="#b388ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- 2. Плакат с Биллом между окном и картиной (2-й фон) -->
+  <div id="billPoster" onclick="ignitePoster()" title="Осмотреть плакат Билла">
+    <div class="poster-inner">
+      <svg viewBox="0 0 140 170" style="width:100%; height:100%;">
+        <!-- Огонь в левой и правой руке -->
+        <path class="poster-flame" d="M22 65 Q12 45 26 28 Q35 45 30 65 Z" fill="#ff9100"/>
+        <path class="poster-flame" d="M118 65 Q128 45 114 28 Q105 45 110 65 Z" fill="#ff9100"/>
+        <!-- Руки -->
+        <path d="M48 95 Q25 90 26 65" stroke="#1b1b1b" stroke-width="4" fill="none"/>
+        <path d="M92 95 Q115 90 114 65" stroke="#1b1b1b" stroke-width="4" fill="none"/>
+        <!-- Цилиндр -->
+        <rect x="61" y="18" width="18" height="22" fill="#111"/>
+        <rect x="52" y="38" width="36" height="4" fill="#111"/>
+        <!-- Треугольное тело Билла -->
+        <polygon points="70,42 22,135 118,135" fill="#fdd835" stroke="#1b1b1b" stroke-width="2.5"/>
+        <!-- Кирпичики -->
+        <line x1="34" y1="112" x2="106" y2="112" stroke="#9e8618" stroke-width="1.5"/>
+        <line x1="28" y1="124" x2="112" y2="124" stroke="#9e8618" stroke-width="1.5"/>
+        <!-- Глаз -->
+        <ellipse cx="70" cy="82" rx="18" ry="11" fill="#fff" stroke="#111" stroke-width="2"/>
+        <ellipse id="posterPupil" cx="70" cy="82" rx="3.5" ry="9" fill="#000"/>
+        <!-- Бабочка -->
+        <polygon points="60,101 70,106 60,111" fill="#111"/>
+        <polygon points="80,101 70,106 80,111" fill="#111"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 3. Золотая статуэтка Билла на столе между глазом и компьютером (2-й фон) -->
+  <div id="billStatue" onclick="activateStatue()" title="Золотой идол Билла">
+    <svg viewBox="0 0 120 150" style="width:100%; height:100%;">
+      <!-- Постамент -->
+      <path d="M40 145 L80 145 L74 115 L46 115 Z" fill="#ffb300" stroke="#4e342e" stroke-width="2"/>
+      <ellipse cx="60" cy="115" rx="22" ry="6" fill="#ffd54f" stroke="#4e342e" stroke-width="2"/>
+      <!-- Ноги и золотой треугольник -->
+      <path d="M52 115 L52 98 M68 115 L68 98" stroke="#ffca28" stroke-width="4"/>
+      <polygon points="60,32 25,98 95,98" fill="url(#goldStatueGrad)" stroke="#4e342e" stroke-width="2.5"/>
+      <!-- Цилиндр -->
+      <rect x="52" y="10" width="16" height="20" fill="#ffa000" stroke="#4e342e" stroke-width="2"/>
+      <rect x="44" y="28" width="32" height="4" fill="#ffb300" stroke="#4e342e" stroke-width="1.5"/>
+      <!-- Многорукие артефакты (меч и змея) -->
+      <path d="M32 68 Q15 55 20 38" stroke="#ffb300" stroke-width="3.5" fill="none"/>
+      <path d="M88 68 Q105 55 100 35" stroke="#ffb300" stroke-width="3.5" fill="none"/>
+      <polygon points="98,36 105,15 102,38" fill="#ffe082" stroke="#4e342e" stroke-width="1"/>
+      <!-- Глаз и бабочка -->
+      <ellipse cx="60" cy="64" rx="13" ry="8" fill="#fff8e1" stroke="#4e342e" stroke-width="2"/>
+      <ellipse cx="60" cy="64" rx="3" ry="7" fill="#1a1a1a"/>
+      <polygon points="52,80 60,84 52,88" fill="#4e342e"/>
+      <polygon points="68,80 60,84 68,88" fill="#4e342e"/>
+      <defs>
+        <linearGradient id="goldStatueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff59d"/>
+          <stop offset="50%" stop-color="#ffb300"/>
+          <stop offset="100%" stop-color="#e65100"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+    <div id="gfJournals">
+      <div class="book-item b-book1"><div class="book-cover"></div><div class="book-spine">1</div></div>
+      <div class="book-item b-book2"><div class="book-cover"></div><div class="book-spine">2</div></div>
+      <div class="book-item b-book3"><div class="book-cover"><div class="hand-emblem">3</div></div><div class="book-spine">3</div></div>
+    </div>
+
+    <div id="table">
+      <div class="table-top"><div class="scratch s1"></div><div class="scratch s2"></div></div>
+      <div class="table-edge"></div>
+    </div>
+  </div>
+  <div id="darkOverlay">
+   <div class="dark-bill-ghost">
+    <svg viewBox="0 0 160 160" width="180" height="180">
+      <polygon points="80,25 25,135 135,135" fill="none" stroke="#ffd700" stroke-width="2" opacity="0.45"/>
+      <ellipse cx="80" cy="85" rx="22" ry="13" fill="#ffae00" opacity="0.85"/>
+      <ellipse cx="80" cy="85" rx="4" ry="11" fill="#000"/>
+    </svg>
+    <div class="dark-ghost-text">Я ВСЕГДА В ТЕНИ...</div>
+  </div>
+</div>
+
+  <div id="journalModal">
+    <div class="open-book" id="openBook">
+      <div class="book-page" id="pageLeft"></div>
+      <div class="book-page" id="pageRight"></div>
+      <div class="journal-controls">
+        <button class="j-btn" id="prevPageBtn">◀ Назад</button>
+        <button class="j-btn" id="uvToggleBtn">🔦 УФ-свет</button>
+        <span id="pageIndicator" style="color: #e6c25a; font-family: Georgia, serif;">Разворот 1 / 4</span>
+        <button class="j-btn" id="nextPageBtn">Вперёд ▶</button>
+        <button class="j-btn" id="closeJournalBtn">✖ Закрыть</button>
+      </div>
+    </div>
+  </div>
+  <!-- Окно с прочитанной запиской -->
+  <div id="noteModal">
+    <div class="note-paper">
+      <h3>ЗАПИСКА МАКГАКЕТА</h3>
+      <ul class="note-list">
+        <li><b>билл</b> (или <b>bill</b>)</li>
+        <li><b>портал</b></li>
+        <li><b>макгакет</b></li>
+        <li><b>618</b></li>
+        <li><b>гравити фолз</b></li>
+      </ul>
+      <button id="closeNoteBtn">✖ Убрать записку</button>
+    </div>
+  </div>
+ <svg id="stanHologram" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#ffae00" stroke-width="3" stroke-dasharray="10,6" opacity="0.7"/>
+      <path d="M 124 44 C 70 40, 44 68, 44 100 C 44 132, 70 160, 124 156 C 95 144, 78 124, 78 100 C 78 76, 95 56, 124 44 Z" fill="#ffae00" stroke="#ff2a2a" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="116,84 148,70 148,130 116,116" fill="#ffae00" stroke="#ff2a2a" stroke-width="3.5" stroke-linejoin="round"/>
+    </svg>
+    <!-- Контейнер с твоей картинкой и кликабельными зонами -->
+  <!-- Замени src на путь к твоей картинке -->
+  <!-- Кнопка поверх колеса с 6 спицами -->
+  <!-- Кнопка поверх колеса с 6 спицами (открывает шифры) -->
+<button class="symbol-hotspot wheel-btn" onclick="openCodesPage()" title="Изучить шифры"></button>
+
+<!-- Кнопка поверх вертикальной оси (открывает Слепое Око) -->
+<div id="codesModal" class="journal-modal" style="display: none;">
+  <div class="journal-page">
+    <button class="uv-toggle-btn" onclick="document.body.classList.toggle('uv-mode')">🔦 УФ-свет</button>
+    <button class="close-btn" onclick="closeCodesPage()">✖ Закрыть</button>
+    <!-- Левая половина разворота -->
+    <div class="page-half">
+      <h2>КОДЫ: ЗАЩИТА ЗАПИСЕЙ</h2>
+      <p class="ford-quote">«Враг повсюду. С этого дня все важные заметки будут зашифрованы. Докажи свой ум, прежде чем узнаешь правду.»</p>
+
+      <h3>1. Шифр Цезаря (Сдвиг -3)</h3>
+      <p><b>Правило:</b> D → A, E → B, F → C.</p>
+      <p><b>Пример:</b> <code>ZHOFRPH WR JUDYLWB IDOOV</code><br>→ <i>WELCOME TO GRAVITY FALLS</i></p>
+      <!-- Скрытая УФ-надпись -->
+      <p class="uv-secret">ОН ЗНАЕТ ЭТОТ КОД! БОЛЬШЕ НЕ ИСПОЛЬЗОВАТЬ!</p>
+
+      <h3>2. Шифр Атбаш (Зеркальный)</h3>
+      <p><b>Правило:</b> A ↔ Z, B ↔ Y, C ↔ X.</p>
+      <p><b>Пример:</b> <code>MLG ZOO GSV RMWZGVH ZIV YORMW</code><br>→ <i>NOT ALL THE INMATES ARE BLIND</i></p>
+    </div>
+
+    <!-- Правая половина разворота -->
+    <div class="page-half">
+      <h2>АЛХИМИЧЕСКИЕ КЛЮЧИ</h2>
+
+      <h3>3. Цифровой шифр A1Z26</h3>
+      <p><b>Правило:</b> A = 1, B = 2 ... Z = 26.</p>
+      <p><b>Пример:</b> <code>2-9-12-12  3-9-16-8-5-18</code><br>→ <i>BILL CIPHER</i></p>
+
+      <h3>Схема символов</h3>
+      <ul>
+        <li><b>Колесо (Циркуляция):</b> циклический сдвиг алфавита для двойных шифров.</li>
+        <li><b>Ось (Соединение):</b> связывает два дневника в единый ключ.</li>
+      </ul>
+
+      <!-- Скрытая УФ-надпись -->
+      <p class="uv-secret">КЛЮЧ К КОМПЬЮТЕРУ В БУНКЕРЕ:<br>18-5-1-12-9-20-25 9-19 1-14 9-12-12-21-19-9-15-14</p>
+    </div>
+    </div>
+</div>
+</div>
+<script>
+  const obsWin = document.getElementById('obsWindow');
+const s3 = document.getElementById('scene3');
+if (obsWin && s3) s3.appendChild(obsWin);
+
+document.querySelectorAll('.symbol-hotspot').forEach(function(btn, idx) {
+  if (idx === 1 && !btn.classList.contains('axis-btn')) btn.classList.add('axis-btn');
+  document.body.appendChild(btn);
+});
+   // Автоматически возвращаем все предметы внутрь 2-й сцены на стол
+    ['eyeballJar', 'mcgucketComp', 'cobwebCorner', 'creepyWindow', 'creepyCandle', 'creepyPainting', 'creepySkull', 'gfJournals', 'billDagger', 'billPoster', 'billStatue'].forEach(function(id) {
+      const el = document.getElementById(id);
+      const s2 = document.getElementById('scene2');
+      if (el && s2) s2.appendChild(el);
+    });
+    const body = document.getElementById('pageBody');
+    const button = document.getElementById('bgBtn');
+    const scene2 = document.getElementById('scene2');
+    const creepyWindow = document.getElementById('creepyWindow');
+    const windowLurker = document.getElementById('windowLurker');
+    const creepyCandle = document.getElementById('creepyCandle');
+    const darkOverlay = document.getElementById('darkOverlay');
+     button.addEventListener('click', function() {
+      body.style.backgroundImage = 'none';
+      body.style.backgroundColor = 'black';
+      button.style.display = 'none';
+      document.getElementById('zodiacLayer').style.display = 'none';
+      document.getElementById('cipherSpot').style.display = 'none';
+      scene2.style.display = 'block';
+    });
+
+    function playSpookySound(type) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), gain = ctx.createGain();
+      if (type === 'window') {
+        osc1.type = 'sawtooth'; osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(140, ctx.currentTime); osc1.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 1.1);
+        osc2.frequency.setValueAtTime(620, ctx.currentTime); osc2.frequency.exponentialRampToValueAtTime(95, ctx.currentTime + 1.1);
+        gain.gain.setValueAtTime(0.45, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+      } else {
+        osc1.type = 'sawtooth'; osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(65, ctx.currentTime); osc1.frequency.linearRampToValueAtTime(36, ctx.currentTime + 2.3);
+        osc2.frequency.setValueAtTime(480, ctx.currentTime); osc2.frequency.exponentialRampToValueAtTime(70, ctx.currentTime + 2.3);
+        gain.gain.setValueAtTime(0.35, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 2.4);
+      }
+      osc1.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
+      osc1.start(); osc2.start(); osc1.stop(ctx.currentTime + 2.5); osc2.stop(ctx.currentTime + 2.5);
+    }
+
+    let windowBusy = false;
+    creepyWindow.addEventListener('click', function() {
+      if (windowBusy) return; windowBusy = true;
+      windowLurker.classList.add('peek'); playSpookySound('window');
+      setTimeout(function() { windowLurker.classList.remove('peek'); windowBusy = false; }, 1400);
+    });
+
+    let candleBusy = false;
+    creepyCandle.addEventListener('click', function() {
+      if (candleBusy) return; candleBusy = true;
+      creepyCandle.classList.add('out'); darkOverlay.classList.add('active'); playSpookySound('candle');
+      setTimeout(function() { creepyCandle.classList.remove('out'); darkOverlay.classList.remove('active'); candleBusy = false; }, 2500);
+    });
+
+    const spider = document.querySelector('.spider-group'), spiderThread = document.querySelector('.spider-thread'), spiderBody = document.querySelector('.spider-body');
+    function playSpiderSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      for (let i = 0; i < 6; i++) {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'square'; osc.frequency.setValueAtTime(1100 - i * 90, ctx.currentTime + i * 0.06);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.06); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.06 + 0.05);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(ctx.currentTime + i * 0.06); osc.stop(ctx.currentTime + i * 0.06 + 0.05);
+      }
+    }
+    function animateSpider(from, to, duration, done) {
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1), cur = from + (to - from) * (1 - Math.pow(1 - p, 3));
+        spiderThread.setAttribute('y2', 238 + cur); spiderBody.setAttribute('transform', 'translate(0, ' + cur + ')');
+        if (p < 1) requestAnimationFrame(step); else if (done) done();
+      }
+      requestAnimationFrame(step);
+    }
+    let spiderBusy = false;
+    spider.addEventListener('click', function() {
+      if (spiderBusy) return; spiderBusy = true; spider.style.animation = 'none'; playSpiderSound();
+      animateSpider(0, 80, 300, function() { setTimeout(function() { animateSpider(80, 0, 600, function() { spider.style.animation = ''; spiderBusy = false; }); }, 1000); });
+    });
+     const book1 = document.querySelector('.b-book1');
+    const book2 = document.querySelector('.b-book2');
+    const book3 = document.querySelector('.b-book3');
+    const journalModal = document.getElementById('journalModal');
+    const openBook = document.getElementById('openBook');
+    const pageLeft = document.getElementById('pageLeft');
+    const pageRight = document.getElementById('pageRight');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+
+    // Страницы для всех трёх дневников
+   const allBooks = {
+      1: [
+        {
+          left: '<div><div class="page-title">ДНЕВНИК №1 — НАЧАЛО</div><p class="page-text">Я прибыл в Гравити Фолз, штат Орегон. Уровень аномалий здесь зашкаливает. Начинаю вести каталог странностей.</p><div class="uv-secret">Часть кода портала (1/3): АКСО</div></div><div style="text-align:right;font-size:12px;">— Дневник 1, Стр. 1</div>',
+          right: '<div><div class="page-title">ПРИЗРАК ЛЕСОРУБА</div><p class="page-text">Призрак 10-й категории. Появляется в поместье Нортвестов. Опасайтесь его проклятия!</p><div class="uv-secret">Только серебряное зеркало спасёт от взгляда.</div></div><div style="text-align:right;font-size:12px;">— Дневник 1, Стр. 2</div>'
+        },
+        {
+          left: '<div><div class="page-title">МУЖИКОТАВРЫ</div><p class="page-text">Полулюди-полубыки, живущие в горах. Одержимы испытаниями мужественности и запахом пота.</p></div><div style="text-align:right;font-size:12px;">— Дневник 1, Стр. 3</div>',
+          right: '<div><div class="page-title">ЧЕРТЕЖИ ПОРТАЛА (ЧАСТЬ 1)</div><svg viewBox="0 0 160 90" style="width:100%;height:95px;margin:8px 0;"><circle cx="80" cy="45" r="32" fill="none" stroke="#3b1f0b" stroke-width="2" stroke-dasharray="5,3"/><polygon points="80,15 55,65 105,65" fill="none" stroke="#3b1f0b" stroke-width="2"/></svg><p class="page-text">Левый стабилизатор энергии. Без Дневника №2 и №3 запуск невозможен.</p></div><div style="text-align:right;font-size:12px;">— Дневник 1, Стр. 4</div>'
+        }
+      ],
+      2: [
+        {
+          left: '<div><div class="page-title">ДНЕВНИК №2 — ЗАКЛИНАНИЯ</div><p class="page-text">Эта книга посвящена тёмной магии, проклятым предметам и способам защиты разума.</p><div class="uv-secret">Часть кода портала (2/3): ЛОТ</div></div><div style="text-align:right;font-size:12px;">— Дневник 2, Стр. 1</div>',
+          right: '<div><div class="page-title">ПРОКЛЯТЫЙ АМУЛЕТ</div><p class="page-text">Позволяет управлять предметами силой мысли, но вызывает жуткую одержимость у владельца.</p></div><div style="text-align:right;font-size:12px;">— Дневник 2, Стр. 2</div>'
+        },
+        {
+          left: '<div><div class="page-title">ВОСКРЕШЕНИЕ МЁРТВЫХ</div><p class="page-text"><i>«Коперникус, карпе дием, зомбикус...»</i> — ни в коем случае не произносить на кладбище!</p><div class="uv-secret">Слабость зомби — идеальная трёхголосная гармония.</div></div><div style="text-align:right;font-size:12px;">— Дневник 2, Стр. 3</div>',
+          right: '<div><div class="page-title">ЧЕРТЕЖИ ПОРТАЛА (ЧАСТЬ 2)</div><svg viewBox="0 0 160 90" style="width:100%;height:95px;margin:8px 0;"><rect x="45" y="15" width="70" height="60" fill="none" stroke="#3b1f0b" stroke-width="2"/><circle cx="80" cy="45" r="18" fill="none" stroke="#3b1f0b" stroke-width="2.5"/></svg><p class="page-text">Центральное ядро. Требует колоссального напряжения.</p></div><div style="text-align:right;font-size:12px;">— Дневник 2, Стр. 4</div>'
+        }
+      ],
+      3: [
+        {
+          left: '<div><div class="page-title">18 ИЮНЯ — ГРАВИТИ ФОЛЗ</div><p class="page-text">Я слишком долго изучал аномалии этого городка. Если этот дневник попал к вам — <b>никому не доверяйте!</b></p><div class="uv-secret">Часть кода портала (3/3): ЛЬ</div></div><div style="text-align:right;font-size:12px;">— Дневник 3, Стр. 1</div>',
+          right: '<div><div class="page-title">БИЛЛ ШИФР</div><svg viewBox="0 0 120 100" style="width:100%;height:95px;margin:6px 0;"><polygon points="60,15 25,85 95,85" fill="#e6c25a" stroke="#2c1808" stroke-width="2.5"/><ellipse cx="60" cy="55" rx="14" ry="8" fill="#fff" stroke="#2c1808" stroke-width="2"/><ellipse cx="60" cy="55" rx="3" ry="7" fill="#000"/><rect x="52" y="2" width="16" height="13" fill="#1a1a1a"/></svg><p class="page-text">Демон разума. Ни при каких обстоятельствах не заключайте с ним сделок!</p></div><div style="text-align:right;font-size:12px;">— Дневник 3, Стр. 2</div>'
+        },
+        {
+          left: '<div><div class="page-title">ГНОМЫ</div><p class="page-text">Мелкие лесные существа. Поодиночке безобидны, но способны объединяться в гигантского монстра.</p><div class="uv-secret">Слабость — садовый пылесос.</div></div><div style="text-align:right;font-size:12px;">— Дневник 3, Стр. 3</div>',
+          right: '<div><div class="page-title">ЧЕРТЕЖИ ПОРТАЛА (ФИНАЛ)</div><svg viewBox="0 0 160 90" style="width:100%;height:95px;margin:8px 0;"><polygon points="80,10 20,80 140,80" fill="none" stroke="#3b1f0b" stroke-width="2.5"/><circle cx="80" cy="52" r="20" fill="none" stroke="#800000" stroke-width="2"/></svg><p class="page-text">Правый стабилизатор. Объединив все три дневника, можно открыть врата.</p></div><div style="text-align:right;font-size:12px;">— Дневник 3, Стр. 4</div>'
+        }
+      ]
+    };
+
+    let activeBookNum = 3;
+    let currentSpread = 0;
+
+    function playPageFlipSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(), buf = ctx.createBuffer(1, ctx.sampleRate * 0.14, ctx.sampleRate), data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+      const noise = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+      noise.buffer = buf; filter.type = 'bandpass'; filter.frequency.value = 1400; gain.gain.value = 0.25;
+      noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination); noise.start();
+    }
+
+    function renderSpread() {
+      const list = allBooks[activeBookNum];
+      pageLeft.innerHTML = list[currentSpread].left;
+      pageRight.innerHTML = list[currentSpread].right;
+      pageIndicator.textContent = 'Дневник №' + activeBookNum + ' — Разворот ' + (currentSpread + 1) + ' / ' + list.length;
+      prevPageBtn.disabled = currentSpread === 0;
+      nextPageBtn.disabled = currentSpread === list.length - 1;
+    }
+
+    function openSelectedBook(num) {
+      activeBookNum = num;
+      currentSpread = 0;
+      renderSpread();
+      journalModal.style.display = 'flex';
+      playPageFlipSound();
+    }
+
+    book1.addEventListener('click', function() { openSelectedBook(1); });
+    book2.addEventListener('click', function() { openSelectedBook(2); });
+    book3.addEventListener('click', function() { openSelectedBook(3); });
+
+    prevPageBtn.addEventListener('click', function() { if (currentSpread > 0) { currentSpread--; renderSpread(); playPageFlipSound(); } });
+    nextPageBtn.addEventListener('click', function() { if (currentSpread < allBooks[activeBookNum].length - 1) { currentSpread++; renderSpread(); playPageFlipSound(); } });
+    document.getElementById('uvToggleBtn').addEventListener('click', function() { openBook.classList.toggle('uv-active'); });
+    document.getElementById('closeJournalBtn').addEventListener('click', function() { journalModal.style.display = 'none'; openBook.classList.remove('uv-active'); });
+    const creepySkull = document.getElementById('creepySkull');
+    let skullBusy = false;
+
+    function playSkullSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(95, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.25);
+      osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.4);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.5);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.6);
+    }
+
+    creepySkull.addEventListener('click', function() {
+      if (skullBusy) return;
+      skullBusy = true;
+      creepySkull.classList.add('awake');
+      playSkullSound();
+      setTimeout(function() {
+        creepySkull.classList.remove('awake');
+        skullBusy = false;
+      }, 1800);
+    });
+     const compInput = document.getElementById('compInput');
+    const compOutput = document.getElementById('compOutput');
+    const compSubmitBtn = document.getElementById('compSubmitBtn');
+
+    const secretResponses = {
+      'билл': '⚠️ ВНИМАНИЕ: ДЕМОН РАЗУМА ОБНАРУЖЕН. НЕ ЗАКЛЮЧАЙ СДЕЛОК!',
+      'bill': '⚠️ WARNING: MIND DEMON DETECTED. DO NOT SHAKE HIS HAND!',
+      'портал': '⚡ ЧЕРТЁЖ ПОРТАЛА: ТРЕБУЮТСЯ ДНЕВНИКИ №1, №2 И №3.',
+      'макгакет': '🧠 ПАМЯТЬ СТЁРТА... СЛЕПОЙ ГЛАЗ ВСЁ ВИДИТ.',
+      '618': '🎂 ПАСХАЛКА СОЗДАТЕЛЯ: 18 ИЮНЯ — ДЕНЬ РОЖДЕНИЯ АЛЕКСА И АРИЭЛЬ ХИРШ!',
+      'гравити фолз': '🌲 УРОВЕНЬ АНОМАЛИЙ: КРИТИЧЕСКИЙ (99.9%).'
+    };
+
+    function playComputerBeep() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.setValueAtTime(780, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.22);
+    }
+
+    function runComputerCommand() {
+      const text = compInput.value.trim();
+      if (!text) return;
+      playComputerBeep();
+  // ДОБАВЬ ЭТУ СТРОКУ:
+  if (checkBunkerPassword(text)) { compInput.value = ''; return; }
+
+      const key = text.toLowerCase();
+      let reply = secretResponses[key];
+
+      if (!reply) {
+        const randomLogs = [
+          `> ЗАПРОС «${text.toUpperCase()}»: АНОМАЛИЯ НЕ НАЙДЕНА.`,
+          `> АНАЛИЗ «${text.toUpperCase()}»: СОВПАДЕНИЙ В АРХИВЕ НЕТ.`,
+          `> ОШИБКА 618: НЕИЗВЕСТНЫЙ ШИФР «${text.toUpperCase()}».`
+        ];
+        reply = randomLogs[Math.floor(Math.random() * randomLogs.length)];
+      }
+
+      compOutput.innerHTML = `<div style="padding:4px;">${reply}</div>`;
+      compInput.value = '';
+    }
+    // Проверка пароля от бункера (вызывать при нажатии Enter или кнопки ввода на компьютере)
+function checkBunkerPassword(inputText) {
+  const clean = inputText.trim().toUpperCase();
+  
+  if (
+    clean === 'REALITY IS AN ILLUSION' || 
+    clean === 'REALITY' || 
+    clean === '18-5-1-12-9-20-25 9-19 1-14 9-12-12-21-19-9-15-14'
+  ) {
+    playSpookySound('window');
+    if (compScreen) compScreen.classList.add('portal-flash');
+    compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;color:#00ff66;">🔓 КОД ПРИНЯТ!<br>ТАЙНИК ЗА КАРТИНОЙ ОТКРЫТ.</div>';
+    
+    const myPainting = document.getElementById('creepyPainting');
+    if (!myPainting) return true;
+
+ const oldDoor = document.getElementById('realBunkerDoorBox');
+    if (oldDoor) oldDoor.remove();
+
+    myPainting.style.zIndex = '200';
+    myPainting.style.transition = 'transform 1.5s ease-in-out';
+    myPainting.style.transform = 'translateX(0)';
+
+    setTimeout(function() {
+      if (compScreen) compScreen.classList.remove('portal-flash');
+
+      const rect = myPainting.getBoundingClientRect();
+      const bunkerDoorBox = document.createElement('div');
+      bunkerDoorBox.id = 'realBunkerDoorBox';
+      bunkerDoorBox.style.cssText = `
+        position: fixed;
+        top: ${rect.top}px;
+        left: ${rect.left}px;
+        width: ${rect.width}px;
+        height: ${rect.height}px;
+        overflow: hidden;
+        background: #000;
+        border: 3px solid #37474f;
+        box-sizing: border-box;
+        z-index: 190;
+      `;
+      bunkerDoorBox.innerHTML = `
+        <div class="bunker-doorway" onclick="enterBunker()" title="Войти в бункер">
+          <span class="enter-hint">⬇ ВОЙТИ В БУНКЕР</span>
+        </div>
+        <div id="realMetalDoor" class="metal-door">
+          <div class="door-lock">ACCESS GRANTED</div>
+        </div>
+      `;
+      myPainting.parentElement.appendChild(bunkerDoorBox);
+
+      myPainting.style.transform = 'translateX(115%)';
+      playComputerBeep();
+
+      setTimeout(function() {
+        const metalDoor = document.getElementById('realMetalDoor');
+        if (metalDoor) metalDoor.classList.add('open');
+        playSpookySound('window');
+      }, 1600);
+
+    }, 500);
+
+    return true;
+  }
+  return false;
+  }
+
+// Переход на 3-й фон ТОЛЬКО после клика игрока по открытой двери
+function enterBunker() {
+  playSpookySound('window');
+  document.getElementById('scene3').style.display = 'flex';
+}
+function exitBunker() {
+  document.getElementById('scene3').style.display = 'none';
+}
+    const noteModal = document.getElementById('noteModal');
+    const closeNoteBtn = document.getElementById('closeNoteBtn');
+    closeNoteBtn.addEventListener('click', function() {
+      noteModal.style.display = 'none';
+    });
+
+    noteModal.addEventListener('click', function(e) {
+      if (e.target === noteModal) {
+        noteModal.style.display = 'none';
+      }
+    });
+      const creepyPainting = document.getElementById('creepyPainting');
+    let paintingBusy = false;
+
+    creepyPainting.addEventListener('click', function() {
+      if (paintingBusy) return;
+      paintingBusy = true;
+      creepyPainting.classList.add('haunted');
+      playSpookySound('window');
+      setTimeout(function() {
+        creepyPainting.classList.remove('haunted');
+        paintingBusy = false;
+      }, 1500);
+    });
+      const eyeballJar = document.getElementById('eyeballJar');
+    const jarPupil = document.getElementById('jarPupil');
+
+    // Глаз следит за движением курсора мыши
+    document.addEventListener('mousemove', function(e) {
+      if (scene2.style.display !== 'block') return;
+      const rect = eyeballJar.getBoundingClientRect();
+      const eyeCenterX = rect.left + rect.width / 2;
+      const eyeCenterY = rect.top + rect.height * 0.58;
+
+      const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+      const maxOffset = 6;
+      const offsetX = Math.cos(angle) * maxOffset;
+      const offsetY = Math.sin(angle) * maxOffset;
+
+      jarPupil.setAttribute('transform', `translate(${offsetX.toFixed(1)}, ${offsetY.toFixed(1)})`);
+        const poster = document.getElementById('billPoster');
+      const posterPupil = document.getElementById('posterPupil');
+      if (poster && posterPupil) {
+        const pRect = poster.getBoundingClientRect();
+        const pAngle = Math.atan2(e.clientY - (pRect.top + pRect.height * 0.48), e.clientX - (pRect.left + pRect.width / 2));
+        const px = Math.cos(pAngle) * 7;
+        const py = Math.sin(pAngle) * 3;
+        posterPupil.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+      }
+    });
+
+    // Звук стука по стеклу
+    function playGlassTapSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.12].forEach(function(delay, idx) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(idx === 0 ? 1850 : 2100, ctx.currentTime + delay);
+        osc.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + delay + 0.06);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + delay + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.08);
+      });
+    }
+
+    // При клике банка вздрагивает и слышен двойной стук по стеклу
+    eyeballJar.addEventListener('click', function() {
+      playGlassTapSound();
+      eyeballJar.classList.remove('tap-glass');
+      void eyeballJar.offsetWidth; // перезапуск анимации
+      eyeballJar.classList.add('tap-glass');
+    });
+    const windowPortal = document.getElementById('windowPortal');
+    const compScreen = document.querySelector('.comp-screen');
+
+    function playPortalSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'sine';
+      osc1.frequency.setValueAtTime(55, ctx.currentTime);
+      osc1.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 1.8);
+      osc1.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 3.8);
+
+      osc2.frequency.setValueAtTime(220, ctx.currentTime);
+      osc2.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 2.0);
+      osc2.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 3.8);
+
+      gain.gain.setValueAtTime(0.01, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 3.9);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start();
+      osc2.start();
+      osc1.stop(ctx.currentTime + 4.0);
+      osc2.stop(ctx.currentTime + 4.0);
+    }
+
+    function triggerPortalFinale() {
+      playPortalSound();
+      compScreen.classList.add('portal-flash');
+      compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;">⚡ ВРАТА ОТКРЫТЫ! ⚡<br>ПОРТАЛ ЗАПУЩЕН!</div>';
+      scene2.classList.add('portal-active');
+      windowPortal.classList.add('open');
+
+      setTimeout(function() {
+        scene2.classList.remove('portal-active');
+        windowPortal.classList.remove('open');
+        compScreen.classList.remove('portal-flash');
+        compOutput.innerHTML = '<div style="padding:4px;">> ЭНЕРГИЯ СТАБИЛИЗИРОВАНА.</div>';
+      }, 4000);
+    }
+
+    // Переопределяем обработку ввода в компьютер для проверки финального кода
+    compSubmitBtn.removeEventListener('click', runComputerCommand);
+   // Открытие подсказки при клике на шифр на 1-м фоне
+    const cipherSpot = document.getElementById('cipherSpot');
+    const cipherModal = document.getElementById('cipherModal');
+    const closeCipherBtn = document.getElementById('closeCipherBtn');
+
+    if (cipherSpot && cipherModal) {
+      cipherSpot.addEventListener('click', function() {
+        cipherModal.style.display = 'flex';
+      });
+      closeCipherBtn.addEventListener('click', function() {
+        cipherModal.style.display = 'none';
+      });
+      cipherModal.addEventListener('click', function(e) {
+        if (e.target === cipherModal) cipherModal.style.display = 'none';
+      });
+    }
+
+    // Расшифровка в компьютере Макгакета
+    function triggerStanSecret() {
+      playSpookySound('window');
+      if (compScreen) compScreen.classList.add('stan-alert');
+      if (creepyPainting) creepyPainting.classList.add('haunted');
+      scene2.classList.add('portal-active');
+      compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;">🔓 ПЕРЕВОД ШИФРА:<br>«СТЭН НЕ ТОТ, КЕМ КАЖЕТСЯ!»</div>';
+
+      setTimeout(function() {
+        if (compScreen) compScreen.classList.remove('stan-alert');
+        if (creepyPainting) creepyPainting.classList.remove('haunted');
+        scene2.classList.remove('portal-active');
+        compOutput.innerHTML = '<div style="padding:4px;">> ДЕШИФРОВКА ЗАВЕРШЕНА.</div>';
+      }, 4000);
+    }
+
+    function checkTerminalCode() {
+      const text = compInput.value.trim();
+      if (!text) return;
+      const key = text.toLowerCase().replace(/[.,!?]/g, '');
+
+      if (key === 'аксолотль' || key === 'axolotl') {
+        compInput.value = '';
+        triggerPortalFinale();
+        return;
+      }
+      if (key === 'vwdq lv qrw zkdw kh vhhpv') {
+        compInput.value = '';
+        triggerStanSecret();
+        return;
+      }
+  if (key === '↑↑↓↓←→←→ba' || key === '↑ ↑ ↓ ↓ ← → ← → b a') {
+        compInput.value = '';
+        playSpookySound('window');
+        if (compScreen) compScreen.classList.add('portal-flash');
+        compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;">🔄 ЧИТ-КОД ПРИНЯТ!<br>ПЕРЕЗАГРУЗКА НА 1-Й ЭКРАН...</div>';
+        setTimeout(function() {
+          location.reload();
+        }, 1400);
+        return;
+      }
+      if (key === 'eloo lv zdwfklqj') {
+  compInput.value = '';
+  ignitePoster();
+  compOutput.innerHTML = '<div style="padding:4px;color:#ffd54f;font-weight:bold;">👁️ ПЕРЕВОД ТИТРОВ:<br>«БИЛЛ СЛЕДИТ ЗА ТОБОЙ!»</div>';
+  return;
+}
+if (key === 'qhyhu wuxvw dqbrqh') {
+  compInput.value = '';
+  playSpookySound('candle');
+  compOutput.innerHTML = '<div style="padding:4px;color:#ff5252;font-weight:bold;">⚠️ ПРЕДУПРЕЖДЕНИЕ АВТОРА:<br>«НИКОМУ НЕ ДОВЕРЯЙ!»</div>';
+  return;
+}
+if (key === '20-8-5 5-14-4' || key === '20-8-5   5-14-4') {
+  compInput.value = '';
+  playPortalSound();
+  if (compScreen) compScreen.classList.add('portal-flash');
+  compOutput.innerHTML = '<div style="padding:4px;color:#00e5ff;font-weight:bold;">⏳ РАСШИФРОВКА ДАТЫ:<br>«THE END — КОНЕЦ »</div>';
+  setTimeout(() => { if (compScreen) compScreen.classList.remove('portal-flash'); }, 3000);
+  return;
+}
+      runComputerCommand();
+    }
+    compSubmitBtn.addEventListener('click', checkTerminalCode);
+    compInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkTerminalCode();
+    });
+        const zodiacLayer = document.getElementById('zodiacLayer');
+    const zodiacCard = document.getElementById('zodiacCard');
+    const zIcon = document.getElementById('zIcon');
+    const zName = document.getElementById('zName');
+    const zDesc = document.getElementById('zDesc');
+    const closeZCardBtn = document.getElementById('closeZCardBtn');
+ const zodiacHeroes = {
+      dipper: {
+        short: 'ДИППЕР',
+        icon: '🌲',
+        name: 'Ёлка — Диппер Пайнс',
+        desc: 'Главный искатель тайн Гравити Фолз и владелец Дневника №3.',
+        svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="18" fill="#f5cba7" stroke="#1a1a1a" stroke-width="2"/><path d="M14 26 Q32 8 50 26 Z" fill="#2e75b6" stroke="#1a1a1a" stroke-width="2"/><path d="M22 24 Q32 13 42 24 Z" fill="#fff"/><polygon points="32,16 28,22 36,22" fill="#2e75b6"/><rect x="14" y="24" width="44" height="5" rx="2" fill="#2e75b6" stroke="#1a1a1a" stroke-width="2"/><circle cx="26" cy="36" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="36" r="1.5" fill="#000"/><circle cx="38" cy="36" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="36" r="1.5" fill="#000"/><circle cx="32" cy="40" r="2.5" fill="#e59866"/><path d="M27 46 Q32 49 37 46" stroke="#1a1a1a" stroke-width="2" fill="none"/></svg>`
+      },
+      mabel: {
+        short: 'МЭЙБЛ',
+        icon: '🌠',
+        name: 'Падающая звезда — Мэйбл Пайнс',
+        desc: 'Неисправимая оптимистка, мастер свитеров и сестра Диппера.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M10 56 Q10 14 32 14 Q54 14 54 56 Z" fill="#5c3317" stroke="#1a1a1a" stroke-width="2"/><circle cx="32" cy="35" r="17" fill="#f5cba7" stroke="#1a1a1a" stroke-width="2"/><path d="M15 26 Q32 15 49 26" stroke="#ff1a75" stroke-width="5" fill="none"/><path d="M17 26 Q24 31 32 25 Q40 31 47 26" fill="#5c3317"/><circle cx="26" cy="35" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="35" r="1.5" fill="#000"/><circle cx="38" cy="35" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="35" r="1.5" fill="#000"/><circle cx="21" cy="40" r="2.5" fill="#ff6699" opacity="0.7"/><circle cx="43" cy="40" r="2.5" fill="#ff6699" opacity="0.7"/><path d="M25 43 Q32 51 39 43 Z" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/></svg>`
+      },
+      stan: {
+        short: 'СТЭНЛИ',
+        icon: '🌙',
+        name: 'Полумесяц — Стэнли Пайнс',
+        desc: 'Владелец Хижины Чудес, 30 лет спасавший своего брата.',
+        svg: `<svg viewBox="0 0 64 64"><rect x="17" y="24" width="30" height="28" rx="6" fill="#f0c097" stroke="#1a1a1a" stroke-width="2"/><path d="M14 28 Q12 42 18 46 M50 28 Q52 42 46 46" stroke="#d5d8dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M21 6 L43 6 L46 24 L18 24 Z" fill="#8b0000" stroke="#1a1a1a" stroke-width="2"/><circle cx="32" cy="15" r="4" fill="none" stroke="#ffae00" stroke-width="2"/><rect x="20" y="30" width="10" height="8" rx="1" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><rect x="34" y="30" width="10" height="8" rx="1" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><line x1="30" y1="33" x2="34" y2="33" stroke="#1a1a1a" stroke-width="2"/><ellipse cx="32" cy="41" rx="5" ry="3.5" fill="#d97254" stroke="#1a1a1a" stroke-width="1.5"/><path d="M25 47 Q32 45 39 47" stroke="#1a1a1a" stroke-width="2" fill="none"/></svg>`
+      },
+      ford: {
+        short: 'ФОРД',
+        icon: '🖐️',
+        name: 'Шестипалая рука — Стэнфорд Пайнс',
+        desc: 'Учёный, исследователь аномалий и автор трёх дневников.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M14 26 Q14 10 32 10 Q50 10 50 26 L48 44 Q32 56 16 44 Z" fill="#d5d8dc" stroke="#1a1a1a" stroke-width="2"/><rect x="18" y="22" width="28" height="28" rx="6" fill="#f0c097" stroke="#1a1a1a" stroke-width="2"/><path d="M18 24 Q25 16 32 22 Q39 16 46 24" fill="#d5d8dc"/><rect x="20" y="29" width="10" height="8" rx="1" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><rect x="34" y="29" width="10" height="8" rx="1" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><line x1="30" y1="32" x2="34" y2="32" stroke="#1a1a1a" stroke-width="2"/><ellipse cx="32" cy="40" rx="4.5" ry="3" fill="#d97254"/><path d="M26 46 L38 46" stroke="#1a1a1a" stroke-width="2"/></svg>`
+      },
+      soos: {
+        short: 'СУС',
+        icon: '❓',
+        name: 'Знак вопроса — Зус Рамирез',
+        desc: 'Мастер на все руки и самый преданный друг семьи Пайнс.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M16 24 C14 48, 18 56, 32 56 C46 56, 50 48, 48 24 Z" fill="#f5cba7" stroke="#1a1a1a" stroke-width="2"/><path d="M16 24 Q32 10 48 24 Z" fill="#3a2312" stroke="#1a1a1a" stroke-width="2"/><rect x="14" y="22" width="42" height="5" rx="2" fill="#2b1a0e" stroke="#1a1a1a" stroke-width="2"/><circle cx="26" cy="33" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="33" r="1.5" fill="#000"/><circle cx="38" cy="33" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="33" r="1.5" fill="#000"/><ellipse cx="32" cy="39" rx="4" ry="3" fill="#e59866"/><path d="M24 46 Q32 52 40 46" stroke="#1a1a1a" stroke-width="2" fill="none"/><rect x="28" y="47" width="4" height="4" fill="#fff" stroke="#1a1a1a" stroke-width="1"/></svg>`
+      },
+      wendy: {
+        short: 'ВЭНДИ',
+        icon: '🧊',
+        name: 'Пакет со льдом — Вэнди Кордрой',
+        desc: 'Самая хладнокровная работница Хижины Чудес.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M12 58 L14 22 Q32 10 50 22 L52 58 Z" fill="#d94e1f" stroke="#1a1a1a" stroke-width="2"/><circle cx="32" cy="36" r="16" fill="#fae5d3" stroke="#1a1a1a" stroke-width="2"/><path d="M15 26 Q32 10 49 26 Z" fill="#2e6b3e" stroke="#1a1a1a" stroke-width="2"/><path d="M12 24 L17 24 L17 38 L12 36 Z M52 24 L47 24 L47 38 L52 36 Z" fill="#4f321c" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="36" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="36" r="1.3" fill="#1e8449"/><circle cx="38" cy="36" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="36" r="1.3" fill="#1e8449"/><circle cx="22" cy="40" r="1" fill="#d94e1f"/><circle cx="42" cy="40" r="1" fill="#d94e1f"/><path d="M27 45 Q33 47 38 43" stroke="#1a1a1a" stroke-width="2" fill="none"/></svg>`
+      },
+      gideon: {
+        short: 'ГИДЕОН',
+        icon: '👁️',
+        name: 'Звезда с глазом — Малыш Гидеон',
+        desc: 'Юный телепат и бывший владелец Дневника №2.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M16 32 Q12 8 32 6 Q52 8 48 32 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/><circle cx="32" cy="38" r="17" fill="#fadbd8" stroke="#1a1a1a" stroke-width="2"/><path d="M16 30 Q32 24 48 30" fill="#ffffff"/><circle cx="26" cy="37" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="37" r="1.5" fill="#2e86c1"/><circle cx="38" cy="37" r="3.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="37" r="1.5" fill="#2e86c1"/><path d="M25 46 Q32 52 39 46" stroke="#1a1a1a" stroke-width="2" fill="none"/></svg>`
+      },
+      pacifica: {
+        short: 'ПАСИФИКА',
+        icon: '🦙',
+        name: 'Лама — Пасифика Нортвест',
+        desc: 'Наследница семьи Нортвест, сумевшая пойти против воли родителей.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M10 56 L14 20 Q32 8 50 20 L54 56 Z" fill="#f7dc6f" stroke="#1a1a1a" stroke-width="2"/><circle cx="32" cy="36" r="16" fill="#fdebd0" stroke="#1a1a1a" stroke-width="2"/><path d="M16 28 Q26 16 48 28" fill="#f7dc6f"/><path d="M18 24 Q32 16 46 24" stroke="#8e44ad" stroke-width="4" fill="none"/><circle cx="26" cy="36" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="26" cy="36" r="1.3" fill="#2980b9"/><circle cx="38" cy="36" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="38" cy="36" r="1.3" fill="#2980b9"/><path d="M28 45 Q32 47 36 45" stroke="#c0392b" stroke-width="2" fill="none"/></svg>`
+      },
+      robbie: {
+        short: 'РОББИ',
+        icon: '💔',
+        name: 'Зашитое сердце — Робби Валентино',
+        desc: 'Мрачный гитарист и соперник Диппера.',
+        svg: `<svg viewBox="0 0 64 64"><path d="M12 56 L14 22 Q32 10 50 22 L52 56 Z" fill="#17202a" stroke="#1a1a1a" stroke-width="2"/><path d="M18 28 L46 28 L44 48 Q32 56 20 48 Z" fill="#ebedef" stroke="#1a1a1a" stroke-width="2"/><path d="M16 24 L36 36 L48 24 Z" fill="#17202a"/><circle cx="25" cy="38" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="25" cy="38" r="1.2" fill="#000"/><circle cx="39" cy="38" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="39" cy="38" r="1.2" fill="#000"/><path d="M26 47 L38 46" stroke="#1a1a1a" stroke-width="2"/></svg>`
+      },
+      mcgucket: {
+        short: 'МАКГАКЕТ',
+        icon: '👓',
+        name: 'Очки — Старик Макгакет',
+        desc: 'Гениальный изобретатель, построивший портал и потерявший рассудок.',
+        svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="15" fill="#f0c097" stroke="#1a1a1a" stroke-width="2"/><path d="M14 40 Q16 62 32 62 Q48 62 50 40 Z" fill="#ecf0f1" stroke="#1a1a1a" stroke-width="2"/><path d="M14 26 L50 26 L44 10 L20 12 Z" fill="#7e5109" stroke="#1a1a1a" stroke-width="2"/><circle cx="26" cy="34" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="25" cy="34" r="1.5" fill="#000"/><circle cx="38" cy="34" r="5" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="39" cy="34" r="2" fill="#000"/><path d="M28 45 Q32 48 36 45" stroke="#1a1a1a" stroke-width="2" fill="none"/></svg>`
+      }
+    };
+
+    const activatedSymbols = new Set();
+    const zodiacFlash = document.getElementById('zodiacFlash');
+    const creditsScreen = document.getElementById('creditsScreen');
+    const creditsRoll = document.getElementById('creditsRoll');
+    const skipCreditsBtn = document.getElementById('skipCreditsBtn');
+function playGravityFallsOpening() {
+  const pesnya = document.getElementById('openingAudio');
+  if (pesnya) {
+    pesnya.currentTime = 0;
+    pesnya.play();
+  }
+}
+
+function startZodiacFinale() {
+  if (zodiacFlash) zodiacFlash.classList.add('active');
+  playSpookySound('window');
+
+  setTimeout(function() {
+    if (zodiacFlash) zodiacFlash.classList.remove('active');
+    if (creditsScreen) {
+      creditsScreen.style.display = 'block';
+    }
+
+    const pesnya = document.getElementById('openingAudio');
+    // Берём реальную длину песни в секундах (если аудио ещё не прогрузилось, ставим 60с)
+    const songTime = (pesnya && pesnya.duration && !isNaN(pesnya.duration)) ? pesnya.duration : 60;
+
+    if (creditsRoll) {
+      creditsRoll.style.animation = 'none';
+      void creditsRoll.offsetWidth;
+      // Подставляем точную длину песни вместо 40s
+      creditsRoll.style.animation = `rollUp ${songTime}s linear forwards`;
+    }
+
+    playGravityFallsOpening();
+  }, 1200);
+}
+let summerTimer = null;
+let postCreditsTimer = null;
+
+function startZodiacFinale() {
+  if (zodiacFlash) zodiacFlash.classList.add('active');
+  playSpookySound('window');
+
+  const summerEl = document.getElementById('seeYouNextSummer');
+  const postSceneEl = document.getElementById('postCreditsScene');
+  if (summerEl) summerEl.style.display = 'none';
+  if (postSceneEl) postSceneEl.style.display = 'none';
+  clearTimeout(summerTimer);
+  clearTimeout(postCreditsTimer);
+
+  setTimeout(function() {
+    if (zodiacFlash) zodiacFlash.classList.remove('active');
+    if (creditsScreen) {
+      creditsScreen.style.display = 'block';
+    }
+
+    const pesnya = document.getElementById('openingAudio');
+    const songTime = (pesnya && pesnya.duration && !isNaN(pesnya.duration)) ? pesnya.duration : 60;
+    
+    // Список титров заканчивается на 4 секунды раньше песни, освобождая центр экрана
+    const scrollTime = Math.max(songTime - 4, 10);
+
+    if (creditsRoll) {
+      creditsRoll.style.animation = 'none';
+      void creditsRoll.offsetWidth;
+      creditsRoll.style.animation = `rollUp ${scrollTime}s linear forwards`;
+    }
+
+    playGravityFallsOpening();
+
+    // За 4 секунды до конца песни появляется фраза по центру
+    summerTimer = setTimeout(function() {
+      if (summerEl && creditsScreen.style.display === 'block') {
+        summerEl.style.display = 'block';
+      }
+    }, scrollTime * 1000);
+
+    // Когда музыка закончилась — фраза пропадает и включается сцена после титров
+    if (pesnya) {
+      pesnya.onended = function() {
+        if (summerEl) summerEl.style.display = 'none';
+        if (postSceneEl && creditsScreen.style.display === 'block') {
+          postSceneEl.style.display = 'flex';
+          playSpookySound('window'); // Жуткий звук при появлении глаз Билла
+          
+          // Через 5.5 секунд закрываем титры и возвращаемся на главный экран
+          postCreditsTimer = setTimeout(function() {
+            creditsScreen.style.display = 'none';
+            postSceneEl.style.display = 'none';
+          }, 5500);
+        }
+      };
+    }
+  }, 1200);
+}
+   
+document.querySelectorAll('.zodiac-spot').forEach(function(spot) {
+spot.addEventListener('click', function() {
+const key = spot.dataset.hero;
+const hero = zodiacHeroes[key];
+if (!hero) return;
+// Вставляем уникальный рисованный SVG-портрет героя в кружок
+if (!activatedSymbols.has(key)) {
+activatedSymbols.add(key);
+spot.classList.add('activated');
+spot.innerHTML = `<span class="spot-symbol-icon">${hero.icon}</span>`;
+}
+// Показываем портрет и описание в карточке
+zIcon.innerHTML = `<div style="width:76px;height:76px;margin:0 auto;">${hero.svg}</div>`;
+zName.textContent = hero.name;
+zDesc.textContent = hero.desc;
+zodiacCard.style.display = 'flex';
+if (activatedSymbols.size === 10) {
+setTimeout(function() {
+zodiacCard.style.display = 'none';
+setTimeout(startZodiacFinale, 1200);
+}, 1100);
+}
+});
+});
+if (closeZCardBtn) {
+closeZCardBtn.addEventListener('click', function() {
+zodiacCard.style.display = 'none';
+});
+}
+if (zodiacCard) {
+zodiacCard.addEventListener('click', function(e) {
+if (e.target === zodiacCard) zodiacCard.style.display = 'none';
+});
+}
+if (skipCreditsBtn) {
+skipCreditsBtn.addEventListener('click', function() {
+creditsScreen.style.display = 'none';
+const pesnya = document.getElementById('openingAudio');
+if (pesnya) pesnya.pause();
+});
+}
+function playStaticNoise() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 1.2, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      noise.buffer = buf;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
+      noise.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function triggerStanSecret() {
+      const stanHolo = document.getElementById('stanHologram');
+      playStaticNoise();
+      if (compScreen) compScreen.classList.add('stan-alert');
+      if (stanHolo) stanHolo.classList.add('show');
+      compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;">🌙 ПЕРЕВОД ШИФРА:<br>«СТЭН НЕ ТОТ, КЕМ КАЖЕТСЯ!»</div>';
+
+      setTimeout(function() {
+        if (compScreen) compScreen.classList.remove('stan-alert');
+        if (stanHolo) stanHolo.classList.remove('show');
+        compOutput.innerHTML = '<div style="padding:4px;">> ДЕШИФРОВКА ЗАВЕРШЕНА.</div>';
+      }, 3500);
+    }
+     // Ввод Кода Конами (↑ ↑ ↓ ↓ ← → ← → B A) прямо в компьютер Макгакета
+    const konamiCompSeq = [
+      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+      'KeyB', 'KeyA'
+    ];
+    const konamiArrows = ['↑', '↑', '↓', '↓', '←', '→', '←', '→', 'B', 'A'];
+    let konamiCompIdx = 0;
+
+    if (compInput) {
+      compInput.addEventListener('keydown', function(e) {
+        if (e.code === konamiCompSeq[konamiCompIdx]) {
+          if (e.code.startsWith('Arrow')) {
+            e.preventDefault();
+            compInput.value += konamiArrows[konamiCompIdx];
+          }
+          konamiCompIdx++;
+
+          if (konamiCompIdx === konamiCompSeq.length) {
+            konamiCompIdx = 0;
+            setTimeout(function() {
+              compInput.value = '';
+              playSpookySound('window');
+              if (compScreen) compScreen.classList.add('portal-flash');
+              compOutput.innerHTML = '<div style="padding:4px;font-weight:bold;">🔄 ЧИТ-КОД ПРИНЯТ!<br>ПЕРЕЗАГРУЗКА НА 1-Й ЭКРАН...</div>';
+              setTimeout(function() {
+                location.reload();
+              }, 1400);
+            }, 150);
+          }
+        } else if (e.key !== 'Enter') {
+          konamiCompIdx = 0;
+        }
+      });
+    }
+ function openCodesPage() {
+  document.getElementById('codesModal').style.display = 'flex';
+}
+
+function closeCodesPage() {
+  document.getElementById('codesModal').style.display = 'none';
+}
+function shakeBeans(clickedCan) {
+  playComputerBeep();
+  if (!clickedCan) return;
+  clickedCan.classList.remove('can-shaking');
+  void clickedCan.offsetWidth;
+  clickedCan.classList.add('can-shaking');
+}
+
+function pressCatCandy() {
+  playComputerBeep();
+  const dog = document.getElementById('catHead');
+  const slot = document.getElementById('droppedCandy');
+  const candies = ['🍬', ''];
+  const randomCandy = candies[Math.floor(Math.random() * candies.length)];
+
+  if (dog) {
+    dog.classList.add('pressed');
+    setTimeout(() => dog.classList.remove('pressed'), 250);
+  }
+  if (slot) {
+    slot.innerText = randomCandy;
+    slot.style.transform = 'translateY(-10px) scale(1.3)';
+    setTimeout(() => slot.style.transform = 'translateY(0) scale(1)', 250);
+  }
+}
+function openLaptopModal() {
+  playComputerBeep();
+  document.getElementById('laptopModal').style.display = 'flex';
+  document.getElementById('laptopStatusMsg').innerText = '';
+  document.getElementById('laptopPassInput').value = '';
+}
+
+function closeLaptopModal() {
+  document.getElementById('laptopModal').style.display = 'none';
+}
+
+function checkLaptopPassword() {
+  playComputerBeep();
+  const val = document.getElementById('laptopPassInput').value.trim().toUpperCase();
+  const status = document.getElementById('laptopStatusMsg');
+
+  if (val === 'STANFORD' || val === 'MCGUCKET' || val === 'BILL') {
+    playSpookySound('window');
+    document.getElementById('laptopCountdown').style.color = '#00ff66';
+    document.getElementById('laptopCountdown').innerText = 'ТАЙМЕР ОСТАНОВЛЕН • ДОСТУП К ЧЕРТЕЖУ ОТКРЫТ';
+
+    status.style.color = '#00f0ff';
+    status.innerHTML = `
+      <div style="text-align:left; background:#020d14; border:2px solid #00f0ff; padding:12px; margin-top:12px; font-size:12px; line-height:1.4; box-shadow: 0 0 15px rgba(0,240,255,0.2);">
+        <div style="color:#00f0ff; font-weight:bold; text-align:center; border-bottom:1px dashed #00f0ff; padding-bottom:6px; margin-bottom:10px;">
+          📐 ЧЕРТЁЖ #03: ВСЕЛЕНСКИЙ ПОРТАЛ (РАСЧЁТЫ Ф. МАКГАКЕТА)
+        </div>
+
+        <!-- Схема портала (SVG) -->
+        <div style="text-align:center; margin-bottom:10px;">
+          <svg width="160" height="110" viewBox="0 0 160 110">
+            <!-- Внешний треугольный контур -->
+            <polygon points="80,10 145,100 15,100" fill="none" stroke="#00f0ff" stroke-width="2.5"/>
+            <!-- Внутренний разрыв -->
+            <polygon points="80,32 122,90 38,90" fill="rgba(0,240,255,0.12)" stroke="#00ff66" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- Центр аномалии -->
+            <circle cx="80" cy="70" r="10" fill="none" stroke="#ff3d00" stroke-width="2"/>
+            <circle cx="80" cy="70" r="3" fill="#ff3d00"/>
+            <!-- Оси расчётов -->
+            <line x1="10" y1="70" x2="150" y2="70" stroke="#00f0ff" stroke-width="0.7" stroke-dasharray="2,2"/>
+            <line x1="80" y1="5" x2="80" y2="105" stroke="#00f0ff" stroke-width="0.7" stroke-dasharray="2,2"/>
+          </svg>
+        </div>
+
+        <!-- Расчёты Макгакета -->
+        <div style="color:#b2ebf2; margin-bottom:8px;">
+          <b>• Формула стабилизации:</b> E = Δm · c² / Ω (индекс нестабильности: <b>99.8%</b>)<br>
+          <b>• Питание:</b> требуются все 3 Дневника для калибровки катушек.<br>
+          <b>• Заметка Макгакета:</b> «Гравитационные аномалии усиливаются каждые 12 часов. Мы не контролируем то, что находится по ту сторону!»
+        </div>
+
+        <!-- Предупреждение об опасности -->
+        <div style="background:rgba(255,23,68,0.15); border:1px solid #ff1744; color:#ff5252; padding:6px 8px; font-weight:bold; text-align:center;">
+          ⚠ ОПАСНОСТЬ: ПОЛНЫЙ ЗАПУСК ПРИВЕДЁТ К РАЗРЫВУ РЕАЛЬНОСТИ И КОНЦУ ВСЕЛЕННОЙ!
+        </div>
+      </div>
+    `;
+  } else {
+    status.style.color = '#ff3d00';
+    status.innerText = '❌ НЕВЕРНЫЙ ПАРОЛЬ! ПОПЫТАЙТЕСЬ СНОВА (ПОДСКАЗКА: ИМЯ АВТОРА).';
+  }
+}
+function checkCryoChamber() {
+  playSpookySound('window');
+  const monster = document.getElementById('shapeshifterSilhouette');
+  const tempLabel = document.getElementById('cryoTemp');
+
+  if (monster) {
+    monster.classList.add('awake');
+    if (tempLabel) {
+      tempLabel.style.color = '#ff1744';
+      tempLabel.innerText = '⚠ ВНИМАНИЕ! ОБНАРУЖЕНО ДВИЖЕНИЕ ВО ЛЬДУ!';
+    }
+
+    setTimeout(function() {
+      monster.classList.remove('awake');
+      if (tempLabel) {
+        tempLabel.style.color = '#00e5ff';
+        tempLabel.innerText = '-196°C • ЗАМОРОЗКА АКТИВНА';
+      }
+    }, 2200);
+  }
+}
+function openBlueprintModal() {
+  playPageFlipSound();
+  document.getElementById('blueprintModal').style.display = 'flex';
+}
+
+function closeBlueprintModal() {
+  document.getElementById('blueprintModal').style.display = 'none';
+}
+
+function sipCoffee() {
+  playGlassTapSound();
+  const steam = document.getElementById('mugSteam');
+  if (steam) {
+    steam.classList.add('active');
+    setTimeout(() => steam.classList.remove('active'), 1500);
+  }
+}
+
+function toggleBunkerUV() {
+  playComputerBeep();
+  const scene3 = document.getElementById('scene3');
+  const torch = document.getElementById('bunkerUvTorch');
+  if (scene3 && torch) {
+    scene3.classList.toggle('bunker-uv-active');
+    torch.classList.toggle('on');
+  }
+}
+function daggerAction() {
+  playGlassTapSound();
+  const note = document.getElementById('noteModal');
+  if (note) note.style.display = 'flex';
+}
+
+function ignitePoster() {
+  playSpookySound('candle');
+  const poster = document.getElementById('billPoster');
+  if (poster) {
+    poster.classList.add('burning');
+    setTimeout(() => poster.classList.remove('burning'), 1800);
+  }
+}
+
+function activateStatue() {
+  playComputerBeep();
+  const statue = document.getElementById('billStatue');
+  if (statue) {
+    statue.classList.add('glowing');
+    setTimeout(() => statue.classList.remove('glowing'), 2000);
+  }
+}
+       </script>
+</body>
+</html>
