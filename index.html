@@ -2,7 +2,13 @@
 <html>
 <head>
   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (window.matchMedia('(max-width: 1050px) and (pointer: coarse)').matches) {
+      document.write('<meta name="viewport" content="width=1440">');
+    } else {
+      document.write('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+    }
+  </script>
   <meta name="google-site-verification" content="SrGyz2Sle_fhdEXs8iys--FeuEmFS3YUKCQdpPmwhpY" />
   <meta name="yandex-verification" content="8f43c1b5cc54e857" />
    <title>Гравити Фолз: Интерактивная Хижина Чудес и Бункер</title>
@@ -2323,15 +2329,6 @@ body.uv-mode .uv-secret {
     #shareGameBtn:hover {
       background: #ffae00;
       color: #000;
-    }
-   @media screen and (max-width: 1050px) and (pointer: coarse) {
-      #scene2 {
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-      }
-      #scene2 > div, #scene2 > svg, #table, .secret-wall-box {
-        min-width: 1280px !important;
-      }
     }
   </style>
 </head>
