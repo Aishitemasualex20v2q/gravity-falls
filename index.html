@@ -2,49 +2,12 @@
 <html>
 <head>
   <meta charset="UTF-8">
- <meta name="viewport" content="width=1920, user-scalable=no">
   <meta name="google-site-verification" content="SrGyz2Sle_fhdEXs8iys--FeuEmFS3YUKCQdpPmwhpY" />
   <meta name="yandex-verification" content="8f43c1b5cc54e857" />
    <title>Гравити Фолз: Интерактивная Хижина Чудес и Бункер</title>
   <meta name="description" content="Интерактивная игра-квест по вселенной Гравити Фолз с тайниками, дневниками, шифрами Билла и секретным бункером.">
   <meta name="author" content="Ивакин Алексей Александрович">
   <style>
-    #rotate-screen {
-  display: none;
-}
-
-@media screen and (orientation: portrait) {
-  #rotate-screen {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    text-align: center;
-    z-index: 9999;
-  }
-}
-body {
-  margin: 0;
-  background-color: #000;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.game-scene {
-  position: relative;
-  width: 1920px;  /* Если верстал под другой экран, поставь свою ширину */
-  height: 1080px; /* И свою высоту */
-  flex-shrink: 0;
-  transform-origin: center center;
-}
     .spot-symbol-icon {
   font-size: 38px;
   line-height: 1;
@@ -1148,9 +1111,15 @@ body.uv-mode .uv-secret {
     #creepySkull.awake .skull-eye-glow {
       opacity: 1;
     }
-    .game-scene {
-  background: url('wp10707448-weirdmageddon-wallpapers.jpg') center/cover no-repeat;
-}
+    body {
+      background: url('wp10707448-weirdmageddon-wallpapers.jpg') center/cover no-repeat;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     #bgBtn {
       background: #000;
       color: #fff;
@@ -2317,15 +2286,138 @@ body.uv-mode .uv-secret {
   filter: drop-shadow(0 0 22px #ffd54f) drop-shadow(0 0 40px #ff6f00) !important;
   transform: translateY(-6px) scale(1.08) !important;
 }
+  /* === ПАНЕЛЬ СЕКРЕТОВ И КНОПКА ПОДЕЛИТЬСЯ === */
+    #playerHud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 900;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-family: 'Courier New', monospace;
+    }
+    .hud-badge {
+      background: rgba(0, 15, 10, 0.85);
+      color: #00ff66;
+      border: 1.5px solid #00ff66;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.25);
+    }
+    #shareGameBtn {
+      background: rgba(15, 10, 0, 0.88);
+      color: #ffae00;
+      border: 1.5px solid #ffae00;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #shareGameBtn:hover {
+      background: #ffae00;
+      color: #000;
+    }
+       /* === АДАПТАЦИЯ ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ === */
+    @media screen and (max-width: 950px) and (orientation: portrait) {
+      body::after {
+        content: "📱 Поверните телефон горизонтально для игры";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        color: #ffae00;
+        font-family: Georgia, serif;
+        font-size: 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        z-index: 99999;
+      }
+    }
+
+    @media screen and (max-width: 950px) and (orientation: landscape) {
+      #creepyWindow {
+        transform: scale(0.55);
+        transform-origin: top left;
+        left: 110px !important;
+        top: 5vh !important;
+      }
+      #creepyPainting {
+        transform: scale(0.55);
+        transform-origin: top right;
+        right: 8% !important;
+        top: 5vh !important;
+      }
+      #gfJournals {
+        transform: scale(0.52);
+        transform-origin: bottom left;
+        left: 3% !important;
+        bottom: 4vh !important;
+      }
+      #eyeballJar {
+        transform: scale(0.6);
+        transform-origin: bottom center;
+        left: 28% !important;
+        bottom: 16vh !important;
+      }
+      #hintNote {
+        transform: scale(0.75) rotate(-14deg);
+        left: 37% !important;
+        bottom: 10vh !important;
+      }
+      #billStatue {
+        transform: scale(0.55) !important;
+        transform-origin: bottom center;
+        left: 44% !important;
+        bottom: 16vh !important;
+      }
+      #mcgucketComp {
+        transform: scale(0.55);
+        transform-origin: bottom right;
+        right: calc(1.5% + 190px) !important;
+        bottom: 16vh !important;
+      }
+      #creepyCandle {
+        transform: scale(0.55);
+        transform-origin: bottom right;
+        right: 11% !important;
+        bottom: 17vh !important;
+      }
+      #creepySkull {
+        transform: scale(0.55) !important;
+        transform-origin: bottom right;
+        right: 1% !important;
+        bottom: 15vh !important;
+      }
+      .zodiac-spot {
+        width: 34px !important;
+        height: 34px !important;
+      }
+      .spot-symbol-icon {
+        font-size: 24px !important;
+      }
+      #cipherSpot {
+        width: 120px !important;
+        height: 65px !important;
+      }
+    }
   </style>
 </head>
 <body id="pageBody">
-  <div id="rotate-screen">
-    <p>Поверните телефон горизонтально для игры</p>
+    <div id="playerHud">
+    <div class="hud-badge">ТАЙНЫ: <span id="secretCount">0</span> / 10</div>
+    <button id="shareGameBtn">🔗 Поделиться игрой</button>
   </div>
-  <div class="game-scene" id="gameScene">
-    <!-- ВЕСЬ ТВОЙ КОД ИГРЫ (кнопки, zodiacLayer, предметы, бункер и т.д.) -->
-  </div>
+ <button id="bgBtn">Тут нет секретов</button>
+   <!-- 10 интерактивных точек по кругу зодиака на 1-ом фоне -->
+  <div id="zodiacLayer">
     <div class="zodiac-spot" data-hero="mcgucket" style="top: 6.5%; left: 43.2%;"></div>
     <div class="zodiac-spot" data-hero="soos" style="top: 6.5%; left: 56.8%;"></div>
     <div class="zodiac-spot" data-hero="wendy" style="top: 23.5%; left: 67.8%;"></div>
@@ -2978,7 +3070,7 @@ if (obsWin && s3) s3.appendChild(obsWin);
 
 document.querySelectorAll('.symbol-hotspot').forEach(function(btn, idx) {
   if (idx === 1 && !btn.classList.contains('axis-btn')) btn.classList.add('axis-btn');
-document.getElementById('gameScene').appendChild(btn);
+  document.body.appendChild(btn);
 });
    // Автоматически возвращаем все предметы внутрь 2-й сцены на стол
     ['eyeballJar', 'mcgucketComp', 'cobwebCorner', 'creepyWindow', 'creepyCandle', 'creepyPainting', 'creepySkull', 'gfJournals', 'billDagger', 'billPoster', 'billStatue'].forEach(function(id) {
@@ -2986,7 +3078,7 @@ document.getElementById('gameScene').appendChild(btn);
       const s2 = document.getElementById('scene2');
       if (el && s2) s2.appendChild(el);
     });
-   const body = document.getElementById('gameScene');
+    const body = document.getElementById('pageBody');
     const button = document.getElementById('bgBtn');
     const scene2 = document.getElementById('scene2');
     const creepyWindow = document.getElementById('creepyWindow');
@@ -3945,16 +4037,42 @@ function activateStatue() {
     setTimeout(() => statue.classList.remove('glowing'), 2000);
   }
 }
-  function resizeGame() {
-    const scene = document.getElementById('gameScene');
-    const scaleX = window.innerWidth / 1920;
-    const scaleY = window.innerHeight / 1080;
-    const scale = Math.min(scaleX, scaleY);
-    scene.style.transform = `scale(${scale})`;
-  }
-  window.addEventListener('resize', resizeGame);
-  window.addEventListener('load', resizeGame);
-  resizeGame();
+   // === ЛОГИКА СЧЁТЧИКА ТАЙН И КНОПКИ ПОДЕЛИТЬСЯ ===
+    const foundSecrets = new Set();
+    function unlockSecret(id) {
+      if (!foundSecrets.has(id)) {
+        foundSecrets.add(id);
+        const counterEl = document.getElementById('secretCount');
+        if (counterEl) counterEl.textContent = foundSecrets.size;
+      }
+    }
+
+    const secretTargets = [
+      'cipherSpot', 'creepyWindow', 'creepyPainting', 'gfJournals',
+      'eyeballJar', 'hintNote', 'billStatue', 'creepyCandle',
+      'creepySkull', 'enterBunkerBtn'
+    ];
+    secretTargets.forEach(targetId => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.addEventListener('click', () => unlockSecret(targetId));
+      }
+    });
+
+    const shareBtn = document.getElementById('shareGameBtn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+       const gameUrl = window.location.href;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(gameUrl).then(() => {
+            shareBtn.textContent = '✅ Ссылка скопирована!';
+            setTimeout(() => shareBtn.textContent = '🔗 Поделиться игрой', 2500);
+          });
+        } else {
+          prompt('Скопируй ссылку на игру:', gameUrl);
+        }
+      });
+    }
        </script>
 </body>
 </html>
