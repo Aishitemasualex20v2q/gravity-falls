@@ -2,12 +2,49 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="google-site-verification" content="SrGyz2Sle_fhdEXs8iys--FeuEmFS3YUKCQdpPmwhpY" />
   <meta name="yandex-verification" content="8f43c1b5cc54e857" />
    <title>Гравити Фолз: Интерактивная Хижина Чудес и Бункер</title>
   <meta name="description" content="Интерактивная игра-квест по вселенной Гравити Фолз с тайниками, дневниками, шифрами Билла и секретным бункером.">
   <meta name="author" content="Ивакин Алексей Александрович">
   <style>
+    #rotate-screen {
+  display: none;
+}
+
+@media screen and (orientation: portrait) {
+  #rotate-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    text-align: center;
+    z-index: 9999;
+  }
+}
+body {
+  margin: 0;
+  background-color: #000;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-scene {
+  position: relative;
+  width: 1920px;  /* Если верстал под другой экран, поставь свою ширину */
+  height: 1080px; /* И свою высоту */
+  flex-shrink: 0;
+  transform-origin: center center;
+}
     .spot-symbol-icon {
   font-size: 38px;
   line-height: 1;
@@ -2289,9 +2326,12 @@ body.uv-mode .uv-secret {
   </style>
 </head>
 <body id="pageBody">
- <button id="bgBtn">Тут нет секретов</button>
-   <!-- 10 интерактивных точек по кругу зодиака на 1-ом фоне -->
-  <div id="zodiacLayer">
+  <div id="rotate-screen">
+    <p>Поверните телефон горизонтально для игры</p>
+  </div>
+  <div class="game-scene" id="gameScene">
+    <!-- ВЕСЬ ТВОЙ КОД ИГРЫ (кнопки, zodiacLayer, предметы, бункер и т.д.) -->
+  </div>
     <div class="zodiac-spot" data-hero="mcgucket" style="top: 6.5%; left: 43.2%;"></div>
     <div class="zodiac-spot" data-hero="soos" style="top: 6.5%; left: 56.8%;"></div>
     <div class="zodiac-spot" data-hero="wendy" style="top: 23.5%; left: 67.8%;"></div>
@@ -2944,7 +2984,7 @@ if (obsWin && s3) s3.appendChild(obsWin);
 
 document.querySelectorAll('.symbol-hotspot').forEach(function(btn, idx) {
   if (idx === 1 && !btn.classList.contains('axis-btn')) btn.classList.add('axis-btn');
-  document.body.appendChild(btn);
+document.getElementById('gameScene').appendChild(btn);
 });
    // Автоматически возвращаем все предметы внутрь 2-й сцены на стол
     ['eyeballJar', 'mcgucketComp', 'cobwebCorner', 'creepyWindow', 'creepyCandle', 'creepyPainting', 'creepySkull', 'gfJournals', 'billDagger', 'billPoster', 'billStatue'].forEach(function(id) {
@@ -2952,7 +2992,7 @@ document.querySelectorAll('.symbol-hotspot').forEach(function(btn, idx) {
       const s2 = document.getElementById('scene2');
       if (el && s2) s2.appendChild(el);
     });
-    const body = document.getElementById('pageBody');
+   const body = document.getElementById('gameScene');
     const button = document.getElementById('bgBtn');
     const scene2 = document.getElementById('scene2');
     const creepyWindow = document.getElementById('creepyWindow');
@@ -3911,6 +3951,16 @@ function activateStatue() {
     setTimeout(() => statue.classList.remove('glowing'), 2000);
   }
 }
+  function resizeGame() {
+    const scene = document.getElementById('gameScene');
+    const scaleX = window.innerWidth / 1920;
+    const scaleY = window.innerHeight / 1080;
+    const scale = Math.min(scaleX, scaleY);
+    scene.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', resizeGame);
+  window.addEventListener('load', resizeGame);
+  resizeGame();
        </script>
 </body>
 </html>
