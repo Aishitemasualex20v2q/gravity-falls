@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="SrGyz2Sle_fhdEXs8iys--FeuEmFS3YUKCQdpPmwhpY" />
   <meta name="yandex-verification" content="8f43c1b5cc54e857" />
    <title>Гравити Фолз: Интерактивная Хижина Чудес и Бункер</title>
@@ -2341,78 +2342,77 @@ body.uv-mode .uv-secret {
         z-index: 99999;
       }
     }
-
-    @media screen and (max-width: 950px) and (orientation: landscape) {
+   @media screen and (max-width: 950px) and (orientation: landscape) {
       #creepyWindow {
-        transform: scale(0.55);
-        transform-origin: top left;
-        left: 110px !important;
-        top: 5vh !important;
+        transform: scale(0.42) !important;
+        transform-origin: top left !important;
+        left: 90px !important;
+        top: 4vh !important;
       }
       #creepyPainting {
-        transform: scale(0.55);
-        transform-origin: top right;
-        right: 8% !important;
-        top: 5vh !important;
+        transform: scale(0.42) !important;
+        transform-origin: top right !important;
+        right: 6% !important;
+        top: 4vh !important;
       }
       #gfJournals {
-        transform: scale(0.52);
-        transform-origin: bottom left;
-        left: 3% !important;
+        transform: scale(0.42) !important;
+        transform-origin: bottom left !important;
+        left: 2% !important;
         bottom: 4vh !important;
       }
       #eyeballJar {
-        transform: scale(0.6);
-        transform-origin: bottom center;
-        left: 28% !important;
-        bottom: 16vh !important;
-      }
-      #hintNote {
-        transform: scale(0.75) rotate(-14deg);
-        left: 37% !important;
-        bottom: 10vh !important;
-      }
-      #billStatue {
-        transform: scale(0.55) !important;
-        transform-origin: bottom center;
-        left: 44% !important;
-        bottom: 16vh !important;
-      }
-      #mcgucketComp {
-        transform: scale(0.55);
-        transform-origin: bottom right;
-        right: calc(1.5% + 190px) !important;
-        bottom: 16vh !important;
-      }
-      #creepyCandle {
-        transform: scale(0.55);
-        transform-origin: bottom right;
-        right: 11% !important;
-        bottom: 17vh !important;
-      }
-      #creepySkull {
-        transform: scale(0.55) !important;
-        transform-origin: bottom right;
-        right: 1% !important;
+        transform: scale(0.48) !important;
+        transform-origin: bottom center !important;
+        left: 26% !important;
         bottom: 15vh !important;
       }
+      #hintNote {
+        transform: scale(0.6) rotate(-14deg) !important;
+        left: 34% !important;
+        bottom: 9vh !important;
+      }
+      #billStatue {
+        transform: scale(0.44) !important;
+        transform-origin: bottom center !important;
+        left: 41% !important;
+        bottom: 15vh !important;
+      }
+      #mcgucketComp {
+        transform: scale(0.44) !important;
+        transform-origin: bottom right !important;
+        right: 19% !important;
+        bottom: 15vh !important;
+      }
+      #creepyCandle {
+        transform: scale(0.44) !important;
+        transform-origin: bottom right !important;
+        right: 10% !important;
+        bottom: 16vh !important;
+      }
+      #creepySkull {
+        transform: scale(0.44) !important;
+        transform-origin: bottom right !important;
+        right: 1% !important;
+        bottom: 14vh !important;
+      }
       .zodiac-spot {
-        width: 34px !important;
-        height: 34px !important;
+        width: 28px !important;
+        height: 28px !important;
       }
       .spot-symbol-icon {
-        font-size: 24px !important;
+        font-size: 20px !important;
       }
       #cipherSpot {
-        width: 120px !important;
-        height: 65px !important;
+        width: 95px !important;
+        height: 55px !important;
       }
     }
   </style>
 </head>
 <body id="pageBody">
     <div id="playerHud">
-    <div class="hud-badge">ТАЙНЫ: <span id="secretCount">0</span> / 10</div>
+     <div class="hud-badge">ИЗУЧЕНО: <span id="secretCount">0</span> / 27</div>
     <button id="shareGameBtn">🔗 Поделиться игрой</button>
   </div>
  <button id="bgBtn">Тут нет секретов</button>
@@ -4037,32 +4037,67 @@ function activateStatue() {
     setTimeout(() => statue.classList.remove('glowing'), 2000);
   }
 }
-   // === ЛОГИКА СЧЁТЧИКА ТАЙН И КНОПКИ ПОДЕЛИТЬСЯ ===
-    const foundSecrets = new Set();
-    function unlockSecret(id) {
-      if (!foundSecrets.has(id)) {
-        foundSecrets.add(id);
-        const counterEl = document.getElementById('secretCount');
-        if (counterEl) counterEl.textContent = foundSecrets.size;
-      }
-    }
+   // === ПОЛНЫЙ СЧЁТЧИК ВСЕХ 27 ИНТЕРАКТИВОВ И СЕКРЕТОВ ===
+ const foundSecrets = new Set();
+ function unlockSecret(id) {
+   if (!foundSecrets.has(id)) {
+     foundSecrets.add(id);
+     const counterEl = document.getElementById('secretCount');
+     if (counterEl) counterEl.textContent = foundSecrets.size;
+   }
+ }
 
-    const secretTargets = [
-      'cipherSpot', 'creepyWindow', 'creepyPainting', 'gfJournals',
-      'eyeballJar', 'hintNote', 'billStatue', 'creepyCandle',
-      'creepySkull', 'enterBunkerBtn'
-    ];
-    secretTargets.forEach(targetId => {
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.addEventListener('click', () => unlockSecret(targetId));
-      }
-    });
+ // 1. Клики по одиночным объектам
+ [
+   'cipherSpot', 'spiderBtn', 'creepyWindow', 'creepyPainting',
+   'eyeballJar', 'hintNote', 'billStatue', 'creepyCandle',
+   'creepySkull', 'uvToggleBtn', 'enterBunkerBtn', 'obsWindow'
+ ].forEach(id => {
+   const el = document.getElementById(id);
+   if (el) el.addEventListener('click', () => unlockSecret(id));
+ });
 
+ // 2. Каждый из 10 символов Зодиака + финал (титры)
+ const clickedZodiacs = new Set();
+ document.querySelectorAll('.zodiac-spot').forEach((spot, idx) => {
+   spot.addEventListener('click', () => {
+     const key = spot.dataset.hero || ('zodiac_' + idx);
+     unlockSecret('zodiac_' + key);
+     clickedZodiacs.add(key);
+     if (clickedZodiacs.size >= 10) unlockSecret('finale_credits');
+   });
+ });
+
+ // 3. Каждый из 3 дневников отдельно
+ document.querySelectorAll('.book-item').forEach((book, idx) => {
+   book.addEventListener('click', () => unlockSecret('book_' + (book.dataset.book || idx)));
+ });
+
+ // 4. Банки с бобами и конфетная выдавалка в бункере
+ document.querySelectorAll('.bean-can').forEach(can => {
+   can.addEventListener('click', () => unlockSecret('bunker_beans'));
+ });
+ const dispenser = document.querySelector('.cat-dispenser');
+ if (dispenser) dispenser.addEventListener('click', () => unlockSecret('bunker_candy'));
+
+ // 5. Секретные коды в компьютере Макгакета
+ const cInput = document.getElementById('compInput');
+ const cBtn = document.getElementById('compSubmitBtn');
+ function trackCompCodes() {
+   if (!cInput) return;
+   const val = cInput.value.trim().toUpperCase();
+   if (val === 'PORTAL') unlockSecret('code_portal');
+   if (val === 'BILL') unlockSecret('code_bill');
+   if (val === 'BUNKER' || val === '618') unlockSecret('code_bunker');
+   if (val === 'STAN IS NOT WHAT HE SEEMS') unlockSecret('code_stan');
+ }
+ if (cBtn) cBtn.addEventListener('click', trackCompCodes);
+ if (cInput) cInput.addEventListener('keydown', e => { if (e.key === 'Enter') trackCompCodes(); });
+  // 6. Кнопка Поделиться игрой
     const shareBtn = document.getElementById('shareGameBtn');
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
-       const gameUrl = window.location.href;
+        const gameUrl = window.location.href;
         if (navigator.clipboard) {
           navigator.clipboard.writeText(gameUrl).then(() => {
             shareBtn.textContent = '✅ Ссылка скопирована!';
