@@ -2343,17 +2343,20 @@ body.uv-mode .uv-secret {
       }
     }
    @media screen and (max-width: 950px) and (orientation: landscape) {
+      #cobwebCorner {
+        transform: scale(0.45) !important;
+        transform-origin: top left !important;
+      }
       #creepyWindow {
         transform: scale(0.42) !important;
         transform-origin: top left !important;
-        left: 90px !important;
-        top: 4vh !important;
+        left: 14% !important;
+        top: 5vh !important;
       }
-      #creepyPainting {
+      #creepyPainting, [id*="Painting"], [id*="painting"], [id*="Picture"], [id*="picture"], [id*="billFrame"] {
         transform: scale(0.42) !important;
-        transform-origin: top right !important;
-        right: 6% !important;
-        top: 4vh !important;
+        transform-origin: top center !important;
+        top: 5vh !important;
       }
       #gfJournals {
         transform: scale(0.42) !important;
@@ -2364,48 +2367,44 @@ body.uv-mode .uv-secret {
       #eyeballJar {
         transform: scale(0.48) !important;
         transform-origin: bottom center !important;
-        left: 26% !important;
-        bottom: 15vh !important;
+        left: 27% !important;
+        right: auto !important;
+        bottom: 14vh !important;
       }
-      #hintNote {
-        transform: scale(0.6) rotate(-14deg) !important;
-        left: 34% !important;
-        bottom: 9vh !important;
+      #hintNote, [id*="dagger"], [id*="Dagger"], [id*="knife"], [id*="Knife"], [id*="note"], [id*="Note"] {
+        transform: scale(0.5) !important;
+        transform-origin: bottom center !important;
+        left: 38% !important;
+        right: auto !important;
+        bottom: 11vh !important;
       }
       #billStatue {
-        transform: scale(0.44) !important;
+        transform: scale(0.46) !important;
         transform-origin: bottom center !important;
-        left: 41% !important;
-        bottom: 15vh !important;
+        left: 48% !important;
+        right: auto !important;
+        bottom: 14vh !important;
       }
       #mcgucketComp {
         transform: scale(0.44) !important;
-        transform-origin: bottom right !important;
-        right: 19% !important;
-        bottom: 15vh !important;
-      }
-      #creepyCandle {
-        transform: scale(0.44) !important;
-        transform-origin: bottom right !important;
-        right: 10% !important;
-        bottom: 16vh !important;
-      }
-      #creepySkull {
-        transform: scale(0.44) !important;
-        transform-origin: bottom right !important;
-        right: 1% !important;
+        transform-origin: bottom center !important;
+        left: 65% !important;
+        right: auto !important;
         bottom: 14vh !important;
       }
-      .zodiac-spot {
-        width: 28px !important;
-        height: 28px !important;
+      #creepyCandle {
+        transform: scale(0.45) !important;
+        transform-origin: bottom center !important;
+        left: 80% !important;
+        right: auto !important;
+        bottom: 15vh !important;
       }
-      .spot-symbol-icon {
-        font-size: 20px !important;
-      }
-      #cipherSpot {
-        width: 95px !important;
-        height: 55px !important;
+      #creepySkull {
+        transform: scale(0.42) !important;
+        transform-origin: bottom right !important;
+        left: auto !important;
+        right: 1% !important;
+        bottom: 13vh !important;
       }
     }
   </style>
