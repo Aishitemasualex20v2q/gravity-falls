@@ -2324,25 +2324,9 @@ body.uv-mode .uv-secret {
       background: #ffae00;
       color: #000;
     }
-       /* === АДАПТАЦИЯ ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ === */
-    @media screen and (max-width: 950px) and (orientation: portrait) {
-      body::after {
-        content: "📱 Поверните телефон горизонтально для игры";
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.92);
-        color: #ffae00;
-        font-family: Georgia, serif;
-        font-size: 22px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: 20px;
-        z-index: 99999;
-      }
-    }
-   @media screen and (max-width: 950px) and (orientation: landscape) {
+     /* === АДАПТАЦИЯ ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ (ПК НЕ ТРОГАЕТ) === */
+    @media screen and (max-width: 1050px) and (pointer: coarse) {
+      /* Паутина и окно */
       #cobwebCorner {
         transform: scale(0.45) !important;
         transform-origin: top left !important;
@@ -2353,11 +2337,23 @@ body.uv-mode .uv-secret {
         left: 14% !important;
         top: 5vh !important;
       }
+      /* Картины на стене */
       #creepyPainting, [id*="Painting"], [id*="painting"], [id*="Picture"], [id*="picture"], [id*="billFrame"] {
         transform: scale(0.42) !important;
         transform-origin: top center !important;
         top: 5vh !important;
       }
+      /* Потайная дверь в бункер — видна по горизонтали и легко нажимается */
+      #secretWallBox, .secret-wall-box {
+        transform: scale(0.55) !important;
+        transform-origin: top center !important;
+        top: 6vh !important;
+        left: 48% !important;
+        right: auto !important;
+        z-index: 300 !important;
+      }
+
+      /* НИЖНИЙ РЯД НА СТОЛЕ */
       #gfJournals {
         transform: scale(0.42) !important;
         transform-origin: bottom left !important;
