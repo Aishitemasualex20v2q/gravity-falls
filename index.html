@@ -2324,83 +2324,13 @@ body.uv-mode .uv-secret {
       background: #ffae00;
       color: #000;
     }
-     /* === АДАПТАЦИЯ ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ (ПК НЕ ТРОГАЕТ) === */
-    @media screen and (max-width: 1050px) and (pointer: coarse) {
-      /* Паутина и окно */
-      #cobwebCorner {
-        transform: scale(0.45) !important;
-        transform-origin: top left !important;
+   @media screen and (max-width: 1050px) and (pointer: coarse) {
+      #scene2 {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
       }
-      #creepyWindow {
-        transform: scale(0.42) !important;
-        transform-origin: top left !important;
-        left: 14% !important;
-        top: 5vh !important;
-      }
-      /* Картины на стене */
-      #creepyPainting, [id*="Painting"], [id*="painting"], [id*="Picture"], [id*="picture"], [id*="billFrame"] {
-        transform: scale(0.42) !important;
-        transform-origin: top center !important;
-        top: 5vh !important;
-      }
-      /* Потайная дверь в бункер — видна по горизонтали и легко нажимается */
-      #secretWallBox, .secret-wall-box {
-        transform: scale(0.55) !important;
-        transform-origin: top center !important;
-        top: 6vh !important;
-        left: 48% !important;
-        right: auto !important;
-        z-index: 300 !important;
-      }
-
-      /* НИЖНИЙ РЯД НА СТОЛЕ */
-      #gfJournals {
-        transform: scale(0.42) !important;
-        transform-origin: bottom left !important;
-        left: 2% !important;
-        bottom: 4vh !important;
-      }
-      #eyeballJar {
-        transform: scale(0.48) !important;
-        transform-origin: bottom center !important;
-        left: 27% !important;
-        right: auto !important;
-        bottom: 14vh !important;
-      }
-      #hintNote, [id*="dagger"], [id*="Dagger"], [id*="knife"], [id*="Knife"], [id*="note"], [id*="Note"] {
-        transform: scale(0.5) !important;
-        transform-origin: bottom center !important;
-        left: 38% !important;
-        right: auto !important;
-        bottom: 11vh !important;
-      }
-      #billStatue {
-        transform: scale(0.46) !important;
-        transform-origin: bottom center !important;
-        left: 48% !important;
-        right: auto !important;
-        bottom: 14vh !important;
-      }
-      #mcgucketComp {
-        transform: scale(0.44) !important;
-        transform-origin: bottom center !important;
-        left: 65% !important;
-        right: auto !important;
-        bottom: 14vh !important;
-      }
-      #creepyCandle {
-        transform: scale(0.45) !important;
-        transform-origin: bottom center !important;
-        left: 80% !important;
-        right: auto !important;
-        bottom: 15vh !important;
-      }
-      #creepySkull {
-        transform: scale(0.42) !important;
-        transform-origin: bottom right !important;
-        left: auto !important;
-        right: 1% !important;
-        bottom: 13vh !important;
+      #scene2 > div, #scene2 > svg, #table, .secret-wall-box {
+        min-width: 1280px !important;
       }
     }
   </style>
