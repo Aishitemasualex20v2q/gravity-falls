@@ -3972,77 +3972,147 @@ function activateStatue() {
     setTimeout(() => statue.classList.remove('glowing'), 2000);
   }
 }
-   // === ПОЛНЫЙ СЧЁТЧИК ВСЕХ 27 ИНТЕРАКТИВОВ И СЕКРЕТОВ ===
- const foundSecrets = new Set();
- function unlockSecret(id) {
-   if (!foundSecrets.has(id)) {
-     foundSecrets.add(id);
-     const counterEl = document.getElementById('secretCount');
-     if (counterEl) counterEl.textContent = foundSecrets.size;
-   }
- }
+// === ПОЛНЫЙ СЧЁТЧИК ВСЕХ ИНТЕРАКТИВОВ И СЕКРЕТОВ ===
+// === ПОЛНЫЙ СЧЁТЧИК ВСЕХ ИНТЕРАКТИВОВ И СЕКРЕТОВ ===
+const foundSecrets = new Set();
+const allPossibleSecrets = new Set();
 
- // 1. Клики по одиночным объектам
- [
-   'cipherSpot', 'spiderBtn', 'creepyWindow', 'creepyPainting',
-   'eyeballJar', 'hintNote', 'billStatue', 'creepyCandle',
-   'creepySkull', 'uvToggleBtn', 'enterBunkerBtn', 'obsWindow'
- ].forEach(id => {
-   const el = document.getElementById(id);
-   if (el) el.addEventListener('click', () => unlockSecret(id));
- });
+function updateSecretCounter() {
+  const counterEl = document.getElementById('secretCount');
+  if (counterEl && counterEl.parentElement) {
+    counterEl.parentElement.innerHTML = `ИЗУЧЕНО: <span id="secretCount">${foundSecrets.size}</span> / ${allPossibleSecrets.size}`;
+  }
+}
 
- // 2. Каждый из 10 символов Зодиака + финал (титры)
- const clickedZodiacs = new Set();
- document.querySelectorAll('.zodiac-spot').forEach((spot, idx) => {
-   spot.addEventListener('click', () => {
-     const key = spot.dataset.hero || ('zodiac_' + idx);
-     unlockSecret('zodiac_' + key);
-     clickedZodiacs.add(key);
-     if (clickedZodiacs.size >= 10) unlockSecret('finale_credits');
-   });
- });
+function registerSecret(id) {
+  allPossibleSecrets.add(id);
+  updateSecretCounter();
+}
 
- // 3. Каждый из 3 дневников отдельно
- document.querySelectorAll('.book-item').forEach((book, idx) => {
-   book.addEventListener('click', () => unlockSecret('book_' + (book.dataset.book || idx)));
- });
+function unlockSecret(id) {
+  allPossibleSecrets.add(id);
+  if (!foundSecrets.has(id)) {
+    foundSecrets.add(id);
+    updateSecretCounter();
+  }
+}
 
- // 4. Банки с бобами и конфетная выдавалка в бункере
- document.querySelectorAll('.bean-can').forEach(can => {
-   can.addEventListener('click', () => unlockSecret('bunker_beans'));
- });
- const dispenser = document.querySelector('.cat-dispenser');
- if (dispenser) dispenser.addEventListener('click', () => unlockSecret('bunker_candy'));
+// 1. Одиночные интерактивные объекты по id (кроме bgBtn "Тут нет секретов")
+[
+  'cipherSpot', 'creepyWindow', 'creepyPainting', 'eyeballJar',
+  'billDagger', 'billPoster', 'billStatue', 'creepyCandle',
+  'creepySkull', 'uvToggleBtn', 'obsWindow', 'shapeshifterSilhouette',
+  'bunkerUvTorch'
+].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    registerSecret(id);
+    el.addEventListener('click', () => unlockSecret(id));
+  }
+});
 
- // 5. Секретные коды в компьютере Макгакета
- const cInput = document.getElementById('compInput');
- const cBtn = document.getElementById('compSubmitBtn');
- function trackCompCodes() {
-   if (!cInput) return;
-   const val = cInput.value.trim().toUpperCase();
-   if (val === 'PORTAL') unlockSecret('code_portal');
-   if (val === 'BILL') unlockSecret('code_bill');
-   if (val === 'BUNKER' || val === '618') unlockSecret('code_bunker');
-   if (val === 'STAN IS NOT WHAT HE SEEMS') unlockSecret('code_stan');
- }
- if (cBtn) cBtn.addEventListener('click', trackCompCodes);
- if (cInput) cInput.addEventListener('keydown', e => { if (e.key === 'Enter') trackCompCodes(); });
-  // 6. Кнопка Поделиться игрой
-    const shareBtn = document.getElementById('shareGameBtn');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', () => {
-        const gameUrl = window.location.href;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(gameUrl).then(() => {
-            shareBtn.textContent = '✅ Ссылка скопирована!';
-            setTimeout(() => shareBtn.textContent = '🔗 Поделиться игрой', 2500);
-          });
-        } else {
-          prompt('Скопируй ссылку на игру:', gameUrl);
-        }
+// 2. Объекты по классам (паук, колесо/ось дневника, предметы в бункере)
+[
+  ['.spider-group', 'spider'],
+  ['.wheel-btn', 'journal_wheel'],
+  ['.axis-btn', 'journal_axis'],
+  ['.cat-dispenser', 'candy_dispenser'],
+  ['.bean-can', 'bunker_beans'],
+  ['.bunker-blueprints', 'bunker_blueprints'],
+  ['.mcg-mug', 'bunker_mug'],
+  ['.mcg-laptop', 'bunker_laptop_open']
+].forEach(([selector, key]) => {
+  const els = document.querySelectorAll(selector);
+  if (els.length > 0) {
+    registerSecret(key);
+    els.forEach(el => el.addEventListener('click', () => unlockSecret(key)));
+  }
+});
+
+// 3. Каждый из 10 символов Зодиака + финал (титры)
+const clickedZodiacs = new Set();
+const zodiacSpots = document.querySelectorAll('.zodiac-spot');
+if (zodiacSpots.length > 0) {
+  zodiacSpots.forEach((spot, idx) => {
+    const key = 'zodiac_' + (spot.dataset.hero || idx);
+    registerSecret(key);
+    spot.addEventListener('click', () => {
+      unlockSecret(key);
+      clickedZodiacs.add(key);
+      if (clickedZodiacs.size >= zodiacSpots.length) unlockSecret('finale_credits');
+    });
+  });
+  registerSecret('finale_credits');
+}
+
+// 4. Каждый из 3 дневников отдельно
+document.querySelectorAll('.book-item').forEach((book, idx) => {
+  const key = 'book_' + (book.dataset.book || idx);
+  registerSecret(key);
+  book.addEventListener('click', () => unlockSecret(key));
+});
+
+// 5. Все коды и шифры на компьютере Макгакета (включая шифры из титров и записок)
+const cInput = document.getElementById('compInput');
+const cBtn = document.getElementById('compSubmitBtn');
+if (cInput) {
+  const compSecretKeys = [
+    'code_bill', 'code_portal', 'code_mcgucket', 'code_618', 'code_gf',
+    'code_bunker_open', 'code_axolotl', 'code_stan_cipher',
+    'code_bill_watching', 'code_never_trust', 'code_the_end', 'code_konami'
+  ];
+  compSecretKeys.forEach(registerSecret);
+
+  function trackCompCodes() {
+    const val = cInput.value.trim().toLowerCase().replace(/[.,!?]/g, '');
+    if (val === 'билл' || val === 'bill') unlockSecret('code_bill');
+    if (val === 'портал' || val === 'portal') unlockSecret('code_portal');
+    if (val === 'макгакет' || val === 'mcgucket') unlockSecret('code_mcgucket');
+    if (val === '618' || val === 'bunker') unlockSecret('code_618');
+    if (val === 'гравити фолз' || val === 'gravity falls') unlockSecret('code_gf');
+    if (val === 'reality is an illusion' || val === 'reality' || val === '18-5-1-12-9-20-25 9-19 1-14 9-12-12-21-19-9-15-14') unlockSecret('code_bunker_open');
+    if (val === 'аксолотль' || val === 'axolotl') unlockSecret('code_axolotl');
+    if (val === 'vwdq lv qrw zkdw kh vhhpv') unlockSecret('code_stan_cipher');
+    if (val === 'eloo lv zdwfklqj') unlockSecret('code_bill_watching');
+    if (val === 'qhyhu wuxvw dqbrqh') unlockSecret('code_never_trust');
+    if (val === '20-8-5 5-14-4' || val === '20-8-5   5-14-4') unlockSecret('code_the_end');
+    if (val === '↑↑↓↓←→←→ba' || val === '↑ ↑ ↓ ↓ ← → ← → b a') unlockSecret('code_konami');
+  }
+  if (cBtn) cBtn.addEventListener('click', trackCompCodes);
+  cInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') trackCompCodes();
+    setTimeout(() => {
+      if (cInput.value.includes('↑↑↓↓←→←→BA')) unlockSecret('code_konami');
+    }, 50);
+  });
+}
+
+// 6. Пароль от ноутбука в бункере (STANFORD / MCGUCKET / BILL)
+const lInput = document.getElementById('laptopPassInput');
+if (lInput) {
+  registerSecret('laptop_unlocked');
+  const lBtn = lInput.parentElement ? lInput.parentElement.querySelector('button') : null;
+  function trackLaptopCode() {
+    const val = lInput.value.trim().toUpperCase();
+    if (val === 'STANFORD' || val === 'MCGUCKET' || val === 'BILL') unlockSecret('laptop_unlocked');
+  }
+  if (lBtn) lBtn.addEventListener('click', trackLaptopCode);
+  lInput.addEventListener('keydown', e => { if (e.key === 'Enter') trackLaptopCode(); });
+}
+const shareBtn = document.getElementById('shareGameBtn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    const gameUrl = window.location.href;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(gameUrl).then(() => {
+        shareBtn.textContent = '✅ Ссылка скопирована!';
+        setTimeout(() => shareBtn.textContent = '🔗 Поделиться игрой', 2500);
       });
+    } else {
+      prompt('Скопируй ссылку на игру:', gameUrl);
     }
+  });
+}
        </script>
 </body>
 </html>
